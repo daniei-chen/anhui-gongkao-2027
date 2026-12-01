@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="GBK">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>搜索结果 - 考考公务员</title>
+    <meta name="keywords" content="公务员考试,题库搜索,资料下载">
+    <meta name="description" content="考考公务员全站搜索。">
+    <link rel="stylesheet" href="/skin/css/tailwind-build.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="bg-gray-50 text-gray-900 font-sans antialiased flex flex-col min-h-screen pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0 text-sm md:text-base">
+
+    <header id="main-header" class="sticky top-0 z-50 transition-all duration-300 bg-white text-base sm:text-lg border-b border-gray-100 shadow-sm">
+    <style>
+        @keyframes premiumTextShine {
+            0% { background-position: 0% center; }
+            100% { background-position: -200% center; }
+        }
+        .text-shimmer-effect {
+            background: linear-gradient(
+                120deg,
+                #dc2626 30%,
+                #fca5a5 45%,
+                #ffffff 50%,
+                #fca5a5 55%,
+                #dc2626 70%
+            );
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: premiumTextShine 3s linear infinite;
+            display: inline-block;
+        }
+    </style>
+
+    <div class="container mx-auto px-2 sm:px-4">
+        <div class="flex items-center justify-between py-2 sm:py-3 h-14 sm:h-auto">
+            
+            <div class="flex items-center flex-shrink-0">
+                <a href="/" title="返回考考公务员首页" class="flex items-center focus:outline-none focus:ring-0 hover:opacity-90 transition-opacity">
+                    <img src="/skin/logo.png" alt="考考公务员Logo" class="h-7 w-7 sm:h-10 sm:w-10 mr-1 sm:mr-2 object-contain" />
+                    <span class="text-base sm:text-2xl font-bold text-red-600 leading-none whitespace-nowrap block">考考公务员</span>
+                </a>
+                
+                <div class="flex items-center ml-1 sm:ml-4 group relative" id="region-selector-container">
+                    <button id="region-btn" class="hidden md:flex items-center px-3 py-1.5 bg-red-50 text-red-700 rounded-md text-sm font-medium transition-all duration-300 hover:bg-red-100 hover:shadow-sm focus:outline-none focus:ring-0 whitespace-nowrap" aria-haspopup="true" aria-expanded="false" aria-label="选择考试地区">
+                        <span id="current-region-text">全国</span>
+                        <i class="fa-solid fa-chevron-down ml-1 text-xs transition-transform duration-300" id="region-icon"></i>
+                    </button>
+
+                    <button id="mobile-region-btn" class="md:hidden flex items-center px-2 py-1 bg-red-50 text-red-700 rounded-sm text-xs font-medium hover:bg-red-100 focus:outline-none whitespace-nowrap" aria-label="选择地区">
+                        <span id="mobile-region-text">全国</span>
+                        <i class="fa-solid fa-chevron-down ml-0.5 text-[8px]"></i>
+                    </button>
+
+                    <div id="region-dropdown" class="hidden absolute top-full left-1/2 transform -translate-x-1/2 mt-2 w-[50rem] max-w-[95vw] bg-white rounded-xl shadow-xl border border-gray-100 z-50 transition-all duration-300 overflow-hidden">
+                        <div id="pc-region-content" class="px-4 py-3 md:px-6 md:py-4 animate-in fade-in duration-200">
+                            </div>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="hidden lg:flex items-center ml-4 xl:ml-8 flex-shrink-0" aria-label="主导航">
+                <a href="/zk/" title="招考公告" class="relative group px-2 xl:px-4 py-1.5 text-sm xl:text-base font-medium text-gray-700 hover:text-red-600 transition-colors">
+                    招考
+                    <span class="absolute bottom-0 left-1/2 w-0 h-[2px] bg-red-600 group-hover:w-[60%] transition-all duration-300 -translate-x-1/2 rounded-full"></span>
+                </a>
+                <a href="/zl/" title="公考题库" class="relative group px-2 xl:px-4 py-1.5 text-sm xl:text-base font-medium text-gray-700 hover:text-red-600 transition-colors">
+                    题库
+                    <span class="absolute bottom-0 left-1/2 w-0 h-[2px] bg-red-600 group-hover:w-[60%] transition-all duration-300 -translate-x-1/2 rounded-full"></span>
+                </a>
+                <a href="/bktk/" title="必考考点" class="relative group px-2 xl:px-4 py-1.5 text-sm xl:text-base font-medium text-gray-700 hover:text-red-600 transition-colors">
+                    必考
+                    <span class="absolute bottom-0 left-1/2 w-0 h-[2px] bg-red-600 group-hover:w-[60%] transition-all duration-300 -translate-x-1/2 rounded-full"></span>
+                </a>
+                <a href="/sszztk.html" title="时政题库" class="relative group px-2 xl:px-4 py-1.5 text-sm xl:text-base font-medium text-gray-700 hover:text-red-600 transition-colors">
+                    时政
+                    <span class="absolute bottom-0 left-1/2 w-0 h-[2px] bg-red-600 group-hover:w-[60%] transition-all duration-300 -translate-x-1/2 rounded-full"></span>
+                </a>
+                <a href="/ask/" title="公考问答" class="relative group px-2 xl:px-4 py-1.5 text-sm xl:text-base font-medium text-gray-700 hover:text-red-600 transition-colors">
+                    问答
+                    <span class="absolute bottom-0 left-1/2 w-0 h-[2px] bg-red-600 group-hover:w-[60%] transition-all duration-300 -translate-x-1/2 rounded-full"></span>
+                </a>
+                
+                <a href="/e/extend/exam/" title="在线考试" class="relative group px-2 xl:px-4 py-1.5 flex items-center transition-all duration-300">
+                    <span class="text-sm xl:text-base font-bold text-shimmer-effect">
+                        在线考试
+                    </span>
+                    <span class="absolute bottom-0 left-1/2 w-0 h-[2px] bg-red-600 group-hover:w-[60%] transition-all duration-300 -translate-x-1/2 rounded-full"></span>
+                </a>
+            </nav>
+            
+            <div class="flex items-center ml-1 sm:ml-auto flex-grow justify-end min-w-0">
+                
+                <div class="hidden md:block relative flex-grow max-w-[120px] min-[375px]:max-w-[150px] sm:max-w-[220px] lg:max-w-[540px] mr-1 sm:mr-3 min-w-[70px]">
+<form action="/e/search/index.php" method="post" name="searchform" aria-label="" class="relative w-full block">
+    <input type="hidden" name="show" value="title">
+    <input type="hidden" name="tempid" value="1">
+    <input type="hidden" name="tbname" value="download">
+    <input type="text" name="keyboard" placeholder="" aria-label="搜索关键字" class="w-full pl-2 sm:pl-3 pr-7 sm:pr-8 py-1.5 text-[12px] sm:text-sm bg-gray-100 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-red-600 outline-none" />
+    <button type="submit" aria-label="提交搜索" class="absolute inset-y-0 right-0 flex items-center justify-center px-2 sm:px-3 text-gray-500 hover:text-red-600 bg-transparent">
+        <i class="fa-solid fa-search text-[11px] sm:text-sm"></i>
+    </button>
+</form>
+                </div>
+
+                <a href="/search/" class="md:hidden p-1 sm:p-2 text-gray-700 hover:text-red-600 flex-shrink-0 transition-colors mr-1 sm:mr-2" aria-label="全站搜索">
+                    <i class="fa-solid fa-search text-lg sm:text-xl"></i>
+                </a>
+                
+                <div class="hidden lg:flex flex-shrink-0 origin-right whitespace-nowrap scale-[0.75] min-[375px]:scale-[0.85] sm:scale-100 items-center">
+    <script src="/e/member/login/custom_loginjs.php"></script>
+</div>
+
+                <button id="mobile-menu-btn" class="lg:hidden p-1 sm:p-2 text-gray-700 hover:text-red-600 flex-shrink-0 transition-colors" aria-label="展开菜单">
+                    <i class="fa-solid fa-bars text-lg sm:text-xl" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 shadow-md transition-all duration-300 absolute w-full z-40">
+        <div class="container mx-auto px-4 py-3 space-y-1">
+            <div class="block py-2 px-4 mb-3 bg-gray-50 rounded-md border border-gray-100 text-sm text-center">
+                <script src="/e/member/login/myloginjs_mobile.php"></script>
+            </div>
+            <a href="/zk/" class="block py-2.5 px-4 rounded-md transition-colors hover:bg-gray-50 text-gray-800"><i class="fa-solid fa-bullhorn w-5 text-gray-400 mr-2"></i>招考公告</a>
+            <a href="/zl/" class="block py-2.5 px-4 rounded-md transition-colors hover:bg-gray-50 text-gray-800"><i class="fa-solid fa-layer-group w-5 text-gray-400 mr-2"></i>公考题库</a>
+            <a href="/bktk/" class="block py-2.5 px-4 rounded-md transition-colors hover:bg-gray-50 text-gray-800"><i class="fa-solid fa-star w-5 text-gray-400 mr-2"></i>必考考点</a>
+            <a href="/sszztk.html" class="block py-2.5 px-4 rounded-md transition-colors hover:bg-gray-50 text-gray-800"><i class="fa-regular fa-newspaper w-5 text-gray-400 mr-2"></i>时政热点</a>
+            <a href="/ask/" class="block py-2.5 px-4 rounded-md transition-colors hover:bg-gray-50 text-gray-800"><i class="fa-regular fa-comments w-5 text-gray-400 mr-2"></i>公考问答</a>
+            
+            <a href="/e/extend/exam/" class="block py-2.5 px-4 mt-1 transition-all rounded-md hover:bg-gray-50 text-gray-800">
+                <i class="fa-solid fa-pen-to-square w-5 text-red-500 mr-2"></i>
+                <span class="font-bold text-shimmer-effect">在线考试</span>
+            </a>
+        </div>
+    </div>
+
+    <div id="mobile-region-modal" class="hidden md:hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg w-full max-w-md max-h-[80vh] overflow-y-auto animate-in fade-in slide-in-from-top-5 duration-300">
+            <div class="bg-white px-4 py-3 border-b border-gray-200 flex justify-between items-center sticky top-0 z-10">
+                <h3 class="text-lg font-medium text-gray-900">选择地区</h3>
+                <button id="close-mobile-region" class="text-gray-500 hover:text-gray-700" aria-label="关闭">
+                    <i class="fa-solid fa-times text-xl"></i>
+                </button>
+            </div>
+            <div id="mobile-region-content" class="px-4 py-3 md:px-6 md:py-4">
+            </div>
+        </div>
+    </div>
+</header>
+
+    <main class="flex-grow bg-white">
+        <div class="bg-gray-50 border-b border-gray-100">
+            <div class="container mx-auto px-4 py-3 text-xs sm:text-sm text-gray-500 flex flex-wrap items-center gap-y-1">
+                <a href="/" class="hover:text-red-600 transition-colors">
+                    <i class="fa-solid fa-house mr-1"></i> 首页
+                </a>
+                <span class="mx-2"><i class="fa-solid fa-chevron-right text-[10px]"></i></span>
+                <span class="text-red-600 font-medium">全站聚合搜索</span>
+            </div>
+        </div>
+
+        <section class="py-6 md:py-10 bg-white">
+            <div class="container mx-auto px-4">
+                
+                <!-- 顶部搜索框 -->
+                <div class="max-w-4xl mx-auto mb-8 md:mb-10">
+                    <form action="/e/search/index.php" method="post" name="searchform" id="searchform" aria-label="全站搜索" class="relative w-full block">
+                        <input type="hidden" name="show" value="title">
+                        <input type="hidden" name="tempid" value="1">
+                        <input type="hidden" name="tbname" value="download">
+                        
+                        <div class="relative flex items-center rounded-lg bg-white border-2 border-red-500 hover:shadow-md transition-shadow duration-300 overflow-hidden">
+                            <div class="pl-4 text-gray-400">
+                                <i class="fa-solid fa-search"></i>
+                            </div>
+                            <input type="text" name="keyboard" id="keyboard" value="2025" placeholder="输入关键字同时搜索资料和在线试卷..." aria-label="搜索关键字" class="w-full pl-3 pr-4 py-2.5 md:py-3 text-[13px] md:text-base text-gray-700 bg-transparent focus:outline-none placeholder-gray-400" />
+                            <button type="submit" aria-label="提交搜索" class="h-full px-6 md:px-10 py-2.5 md:py-3 bg-red-500 text-white hover:bg-red-600 transition-colors flex items-center justify-center font-medium text-sm md:text-base shrink-0">
+                                全站搜索
+                            </button>
+                        </div>
+                    </form>
+                    <div class="mt-4 text-xs md:text-sm text-gray-500 text-center">
+                        当前包含关键词 <span id="current-keyword" class="text-red-600 font-bold mx-1">2025</span> 的查询结果
+                    </div>
+                </div>
+
+                <!-- 核心：左右双列布局 -->
+                <div class="flex flex-col lg:flex-row gap-6 md:gap-8 items-start">
+                    
+                    <!-- 左侧：资料下载 -->
+                    <div class="w-full lg:w-1/2 space-y-6">
+                        <div class="bg-gray-50 rounded-t-lg border-b-2 border-red-500 px-4 py-3 flex items-center justify-between">
+                            <h2 class="text-base sm:text-lg font-bold text-gray-800 flex items-center">
+                                <i class="fa-solid fa-file-lines mr-2 text-red-500"></i>资料下载
+                            </h2>
+                            <span class="text-xs text-gray-500">找到 316 项</span>
+                        </div>
+                        
+                        <div class="space-y-4 md:space-y-5">
+                            
+<div class="bg-white rounded-lg shadow-sm overflow-hidden border border-gray-200 hover:shadow-md transition-all duration-300 mb-4">
+    <div class="p-4 md:p-6">
+        <div class="flex items-start justify-between mb-3 gap-4">
+            <div class="flex-grow min-w-0">
+                <a href="/stk/sx/16066.html" target="_blank" class="block group">
+                    <h3 class="text-base md:text-lg font-bold text-gray-800 group-hover:text-red-600 transition-colors leading-snug line-clamp-2">
+                        2025年公务员多省联考《申论》（陕西A卷）真题试卷及答案【含解析】
+                    </h3>
+                </a>
+                <p class="mt-2 text-sm text-gray-500 line-clamp-2">2025年公务员多省联考《申论》（陕西A卷）真题试卷及答案【含解析】
+材料一
+每天早上7点，家住M市的倪女士都会乘坐城际列车，到同一都市圈的K市上班。&ldquo;40分钟就能到。&rdquo;倪女士说，&ldquo;每班列车间隔只有几分钟，非常方便。&rdquo;某知名高科技公司先后在KMN都市圈内的三个城市设立园区。&ldquo;我们开车走高速公路，从M市中心到这些园区不用一个小时。&rdquo;公司总裁杨总说。K、M、N三市建设都市圈内主要城市机场直联快联通道，打造国际航空客货运双枢纽；推进高铁项目，加快构建四通八达的高铁网&hellip;&hellip;改善&ldquo;微循环&rdquo;，促进都市圈同城化发展；贯通主动脉，融入国内国际双循环，KMN都市圈&ldquo;一小时通勤圈&rdquo;正在成型。
+近年来，KMN都市圈的市民惊喜地发现：公积金、医保和户籍等事项都能在城市政务服务数字平台和实体大厅&ldquo;跨域通办&rdquo;；都市圈内公立医疗机构全面实现就医&ldquo;一卡通&rdquo;；M市名校开始向K、N市延伸，三市义务教育学校师资开展交流轮岗试点&hellip;&hellip;随着都市圈一体化程度不断加深，缩短的是时空距离，扩大的是生活范围；减少的是政策阻碍，提升的是群众幸福感与获得感。&ldquo;省政府确定K、M、N三个城市共同建设都市圈，牵头组织三市成立了都市圈建设办公室，建立了政务服务和数据共享联席会议机制，形成了合作备忘录，协调推进一体化工作。&rdquo;KMN都市圈建设办公室吴主任介绍，都市圈建设有&ldquo;破&rdquo;有&ldquo;联&rdquo;，只有城市破除自身单一的圈子，彼此高度协同，才能使KMN都市圈真正成为民生幸福圈。
+位于N市开发区的一家电子电路股份有限公司的车间内，一套套自动化生产设备开足马力；车间外，一批批液晶面板、5G通讯等产品正等待交货。这家公司原来在M市，后来为了与N市其他电子材料企业形成产业配套，就搬迁到N市，有效推动了当地电子信息产业供应链优化升级。与此同时，N市电子信息产业还直接为M市的大型光电面板企业、汽车制造企业提供产品配套，有效补强了M市光电显示产业链条，实现KMN都市圈的圈内循环。
+&ldquo;我们签订了都市圈产业协同发展合作协议，并且每年举办市长联席会议，规划都市圈的产业发展。&rdquo;M市张市长说。根据合作协议，KMN都市圈聚焦光电子信息、生命健康、高端装备等产业，推动优势产业协同联动，提升中心城市M市的经济密度；促进M市一般制造业向周边的K、N市有序转移，逐步形成主链在M市、配套在都市圈的一体化产业发展格局。在KMN都市圈，双向互动、高能级再造渐成常态，产业链上&ldquo;你中有我、我中有你&rdquo;的格局有效激活了各城市资源禀赋优势。去年，KMN都市圈GDP同比增长6.3%，占全省GDP近60%，产业链韧性和竞争力有效提升。
+M市有众多高校和科研机构，科创资源丰富。&ldquo;都市圈的产业定位决定了我们必须紧紧抓住科学技术这个第一生产力。&rdquo;张市长说。怎样有效释放M市的科创势能，增强都市圈的内生动能？N市在M市成立离岸科创中心，N市企业纷纷签约入驻。&ldquo;成立离岸科创中心，有利于企业就近利用M市的人才和科创资源。&rdquo;N市一家工艺有限公司执行董事吴先生说，企业深入对接M市的广电创意产业园、省美术学院等资源，更好地在数字文化产业、文化科技融合、新材料开发与应用等领域发力。K市积极搭建科创平台，鼓励企业建立研发机构和博士后工作站，吸引科技人才，加快科技创新和成果转化。目前，K市与M市14所高校院所开展合作，在研科技合作重点项目达99个，创历史新高&hellip;&hellip;靠过去、引进来，科技同兴，产业同旺，都市圈也是科创圈。KMN都市圈以高校、科研院所和企业为基石组建科技力量矩阵，近年涌现出大批国内首款产品及国家急需的重大科技创新成果，有力带动了都市圈的蓬勃发展。
+&ldquo;生态环境是高质量发展的核心目标之一，是衡量区域现代化进程的重要标尺。&rdquo;张市长说。KMN都市圈中心地带有一块总面积500多平方公里的生态绿地，它不仅是地理版图上的一抹绿，更是KMN都市圈的&ldquo;绿肺&rdquo;。三市联合发布都市圈生态绿地总体规划和保护条例，保护这块绿地不受城市化进程的&ldquo;蚕食&rdquo;。去年，三市共同委托一家设计研究院制定《生态绿地中央公园总体设计方案》。目前，第一期的绿道已基本完成主体建设，原始的山林土路变身健身绿道，沿线还建有科普、诗词、地方文化等多个不同风格、主题的&ldquo;驿站&rdquo;，成为三市居民休闲游玩的好去处。绿地的生态价值转化正在加速，在KMN都市圈内，一幅人与自然和谐共生的现代化图景正在铺展开来。</p>
+            </div>
+            <span class="px-2.5 py-1 bg-red-50 text-red-600 text-[10px] sm:text-xs rounded border border-red-100 whitespace-nowrap shrink-0 mt-1">
+                陕西
+            </span>
+        </div>
+        
+        <div class="flex flex-wrap items-center justify-between mt-4 pt-4 border-t border-gray-50 gap-y-3">
+            <div class="flex flex-wrap items-center gap-3 sm:gap-5 text-xs sm:text-sm text-gray-500">
+                <span class="flex items-center whitespace-nowrap">
+                    <i class="fa-regular fa-eye mr-1.5 text-gray-400"></i>288
+                </span>
+            </div>
+            
+            <a href="/stk/sx/16066.html" target="_blank" class="px-4 py-1.5 h-8 md:h-9 bg-white border border-gray-200 text-gray-700 rounded hover:text-red-600 hover:border-red-200 transition-colors text-xs sm:text-sm flex items-center justify-center whitespace-nowrap shrink-0 shadow-sm">
+                立即查看
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white rounded-lg shadow-sm overflow-hidden border border-gray-200 hover:shadow-md transition-all duration-300 mb-4">
+    <div class="p-4 md:p-6">
+        <div class="flex items-start justify-between mb-3 gap-4">
+            <div class="flex-grow min-w-0">
+                <a href="/stk/sxa/16065.html" target="_blank" class="block group">
+                    <h3 class="text-base md:text-lg font-bold text-gray-800 group-hover:text-red-600 transition-colors leading-snug line-clamp-2">
+                        2025年山西省公务员多省联考《申论》真题试卷及答案【含解析】（2套）
+                    </h3>
+                </a>
+                <p class="mt-2 text-sm text-gray-500 line-clamp-2">　　2025年公务员多省联考《申论》(山西省市卷)真题试卷及答案【含解析】
+　　2025年公务员多省联考《申论》(山西县乡卷)真题试卷及答案【含解析】&nbsp;
+2025年公务员多省联考《申论》（山西省市卷）真题试卷及答案【含解析】
+材料一
+又是一年小麦收割的时节。&ldquo;搁几年前，大中午也得下地干活，忙得团团转。&rdquo;D市大有村的村民老刘说，&ldquo;如今松快多了，从种到收再到销售，全过程托管，省心又省力。&rdquo;老刘每天送完孙子去上学，就到村里的股份经济合作社打工。在老刘看来，合作社真是帮他解决了大问题。
+老刘是当地种庄稼有名的&ldquo;老把式&rdquo;，自家的田地他都坚持自己耕种，后来随着年龄越来越大，儿女也都在外地打工，他逐渐感到有些力不从心了。&ldquo;年轻人纷纷去城里打拼，村里种地的人越来越少。&rdquo;村党支部叶书记说，&ldquo;当时，连老刘这种愿意种地的人都坚持不下去了。&rdquo;
+D市推广农业社会化服务的东风吹到了大有村。&ldquo;为了有效破解我市农村农业发展的难题，我们引进了新的经营主体，积极开展多种形式的农业社会化服务。&rdquo;D市农业农村局韩局长介绍。在村支部的推动下，大有村很快成立了股份经济合作社，向村民提供农业生产托管服务。当年春耕开始前，就有69户村民与合作社签订合同，托管土地1.5万余亩。&ldquo;不瞒你们，一开始我是反对的。&rdquo;老刘有些不好意思，&ldquo;我种了这么多年的地，他们能有我种得好吗？&rdquo;为了动员老刘，叶书记开出条件：带地入社，还可以在合作社当农机手。老刘依然没松口。到了秋收，老刘发现，自己种的地和合作社的托管地紧挨着，收成却大不相同，托管地玉米每亩多收了50斤，大豆每亩多收了20斤。原来，除了提供托管服务，为农户统一供应农资农具、耕种及病虫害防治等服务外，合作社还聘请了省农业大学教授进行技术指导，大力推广一喷多防、水肥一体、智慧农机等大面积集成绿色增产技术，让高效农业新技术落到了田间地头。&ldquo;比我们靠老经验好多了！&rdquo;老刘说。第二年春耕前，不用人劝，老刘早早来到合作社，交钱、签单，把土地全部托管。至此，大有村实现整村托管。
+D市农田长期分散种植经营，东一块、西一块，田埂沟渠不但浪费耕地，也妨碍大规模机械化作业。&ldquo;土地流转给合作社后，合作社开展细碎化整治工作，把一块一块的田地集中连片。&rdquo;韩局长说，这不仅提高了土地利用率，也为开展大规模机械化工作奠定了基础。在大有村，全村粮食生产由农户单家独户种植变为全村范围内集中连片规模种植。昔日的小田块被连片开阔的大田所替代，田块成方，沟渠成网，一望无际的金黄色麦田里，一台台无人驾驶的联合收割机正来回穿梭，构成一幅生机勃勃的乡村画面。合作社共流转土地3000余亩，其中通过整合边角零碎土地，为村集体新增耕地资源约200亩，不仅实现了&ldquo;小田&rdquo;变&ldquo;大田&rdquo;，每年还可为村集体增收20余万元。&ldquo;利用这些新增加的收入，村里办起了小麦加工厂。&rdquo;叶书记说，&ldquo;以往农村产业链比较短，从小麦身上赚到的钱不多，现在有了小麦加工厂，就可以赚更多的钱了。&rdquo;
+&ldquo;看，今年的小麦麦粒多饱满！&rdquo;D市某种植专业合作社社长老沈站在麦田里，把麦穗放在手里搓碎，又轻轻吹净麦皮，一把泛着清香的麦粒呈现在他的掌心。&ldquo;今年种的是最新品种，通过科学种植，亩产可以达到1400斤，比去年平均亩产量多出了近两百斤！&rdquo;老沈的语气里透露着欣喜，&ldquo;过去农户买种子，价格一直谈不下来。但我们是大批量购买，哪怕是新品种，价格也能优惠很多。不光是种子，农药、农具等农资，合作社去谈都能便宜。&rdquo;在老沈看来，有了规模优势，农业生产的成本远远低于分散种植。就拿浇水来说，小麦返青、拔节、灌浆三个关键时期，要是都浇足水了，一亩就能多收两三百斤麦子。但浇一亩地一次得花100元左右，很多老百姓会少浇甚至&ldquo;看天吃饭&rdquo;。合作社把土地集中连片后，全面铺开改闸改水、水管铺设等基础设施建设，采取数字监控等科技手段，按需及时浇水，实现了每亩种植成本降低13%、粮食增产11%。</p>
+            </div>
+            <span class="px-2.5 py-1 bg-red-50 text-red-600 text-[10px] sm:text-xs rounded border border-red-100 whitespace-nowrap shrink-0 mt-1">
+                山西
+            </span>
+        </div>
+        
+        <div class="flex flex-wrap items-center justify-between mt-4 pt-4 border-t border-gray-50 gap-y-3">
+            <div class="flex flex-wrap items-center gap-3 sm:gap-5 text-xs sm:text-sm text-gray-500">
+                <span class="flex items-center whitespace-nowrap">
+                    <i class="fa-regular fa-eye mr-1.5 text-gray-400"></i>379
+                </span>
+            </div>
+            
+            <a href="/stk/sxa/16065.html" target="_blank" class="px-4 py-1.5 h-8 md:h-9 bg-white border border-gray-200 text-gray-700 rounded hover:text-red-600 hover:border-red-200 transition-colors text-xs sm:text-sm flex items-center justify-center whitespace-nowrap shrink-0 shadow-sm">
+                立即查看
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white rounded-lg shadow-sm overflow-hidden border border-gray-200 hover:shadow-md transition-all duration-300 mb-4">
+    <div class="p-4 md:p-6">
+        <div class="flex items-start justify-between mb-3 gap-4">
+            <div class="flex-grow min-w-0">
+                <a href="/stk/sd/16064.html" target="_blank" class="block group">
+                    <h3 class="text-base md:text-lg font-bold text-gray-800 group-hover:text-red-600 transition-colors leading-snug line-clamp-2">
+                        2025年山东省公考《申论》（C卷）真题试卷及答案【含解析】
+                    </h3>
+                </a>
+                <p class="mt-2 text-sm text-gray-500 line-clamp-2">2025年山东省公考《申论》（C卷）真题试卷及答案【含解析】
+材料一
+&ldquo;我的眼里常含泪水，因为我对这土地爱得深沉。&rdquo;这句诗意而深情的语言，浓缩了中华民族对脚下这片土地的情感依恋。对土地的热爱，并不仅仅是一种生存的依赖，更是一种来自血脉深处的文化认同与精神传承。它是祖辈耕耘的印记，是子孙扎根的方向，是一代代人沉默耕耘、不离不弃的精神源泉。
+几千年来，中国社会以农耕立国，土地不仅供养了亿万人民的衣食冷暖，更成为中华文化的根系所在。乡村，是中华文明最初的摇篮，是农耕文化生长、演进、繁衍的土壤。在漫长的历史进程中，乡村不仅是&ldquo;粮仓&rdquo;，更是&ldquo;文化之乡&rdquo;。从唐诗宋词里的田园牧歌，到乡愁诗句中的故园情深，中国人的情感始终与乡村密不可分。
+进入新时代，伴随城市化的高速推进，许多人离开了乡土，奔赴高楼林立的都市谋生。然而，城市的高楼之下，依然流淌着乡村的血脉。城市的发展，并非从虚无中生长，而是扎根于乡村的土地，依托于乡村的劳动力与资源供给。从人口红利到环境承载，从物资供给到情感寄托，乡村以一种看似沉默却实则重要的方式，为中国式现代化提供了强大支撑。
+纪录片《乡村里的中国》以24节气为线索，记录了H县一个普通乡村一年四季的变迁。导演表示：&ldquo;我并没有学过电影，我拍这部作品的底气，是我骨子里流淌着农民的血液。&rdquo;这句话朴实却有力。他用镜头记录了村民们的劳作、饭食、婚丧嫁娶，也呈现了他们的烦恼、矛盾、追求和梦想。这不是一部美化乡村的宣传片，而是一次真实、真诚的观察与倾听。
+片中有一幕令人动容：一位老农民在自家门前的地上，用清水一笔一划地写下&ldquo;勤奋&rdquo;两个字。他的身后，是朴素的砖瓦房，是一棵正在结果的果树，是被阳光照亮的泥土地。虽然生活清苦，现实压力沉重，但他依然用行动表达着对生活的热爱、对理想的执着。这种生活的诗意，恰恰是乡村最动人的底色。
+另一个片段中，小琴在不到18岁时外出打工，用微薄的收入供弟弟上学。她说：&ldquo;我没能继续读书，但我希望弟弟能走得更远。&rdquo;在村中农贸市场，年迈的父亲靠摆摊维持生计，母亲在自家菜园里劳作。家庭的重担压在她柔弱的肩膀上，但她的眼里有光。她坚信，改变的希望在于读书，在于那条通向城市的公路。
+在另一个场景中，一户村民因粮食歉收与邻里发生争执。矛盾虽小，却揭示了现实的紧张与无奈。然而，冲突过后，他们依旧在村委会的调解下重归于好，重新一起下地干活。正是这种&ldquo;有分歧、有纠葛，但仍守望相助&rdquo;的乡村伦理构成了中国乡村社会最本真的底色。
+《乡村里的中国》不仅是对一个村庄的观察，更是对整个中国乡村的凝视。它让观众重新看见，乡村不是城市的对立面，而是现代化不可或缺的一部分。乡村的问题，城市也难独善其身；乡村的繁荣，亦能反哺城市的发展。正如一位评论者所言：&ldquo;要讲好中国的故事，必须从乡村讲起。&rdquo;
+如今，中国乡村正处在变革的十字路口。基础设施日益改善，产业振兴如火如荼，但同时也面临人口外流、文化断层、环境破坏等诸多挑战。此时此刻，我们更应以敬畏与热爱的心态重新审视这片土地，倾听乡村的声音，理解农民的艰辛与梦想。
+对土地的深情，不应只停留在情感的表达，更应体现在政策的倾斜、资源的投入、理念的更新和制度的保障上。唯有如此，才能让乡村真正焕发生机，让脚下这片土地成为承载更多希望与梦想的沃土。
+&ldquo;为什么我的眼里常含泪水？因为我对这土地爱得深沉。&rdquo;这不只是诗人的情怀，更是亿万农民默默耕耘、不曾离开的写照。未来的中国，必然是城乡融合、协同发展的中国。我们不能遗忘乡村，不能漠视土地，因为那里埋藏着我们的根，支撑着我们的未来。</p>
+            </div>
+            <span class="px-2.5 py-1 bg-red-50 text-red-600 text-[10px] sm:text-xs rounded border border-red-100 whitespace-nowrap shrink-0 mt-1">
+                山东
+            </span>
+        </div>
+        
+        <div class="flex flex-wrap items-center justify-between mt-4 pt-4 border-t border-gray-50 gap-y-3">
+            <div class="flex flex-wrap items-center gap-3 sm:gap-5 text-xs sm:text-sm text-gray-500">
+                <span class="flex items-center whitespace-nowrap">
+                    <i class="fa-regular fa-eye mr-1.5 text-gray-400"></i>310
+                </span>
+            </div>
+            
+            <a href="/stk/sd/16064.html" target="_blank" class="px-4 py-1.5 h-8 md:h-9 bg-white border border-gray-200 text-gray-700 rounded hover:text-red-600 hover:border-red-200 transition-colors text-xs sm:text-sm flex items-center justify-center whitespace-nowrap shrink-0 shadow-sm">
+                立即查看
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white rounded-lg shadow-sm overflow-hidden border border-gray-200 hover:shadow-md transition-all duration-300 mb-4">
+    <div class="p-4 md:p-6">
+        <div class="flex items-start justify-between mb-3 gap-4">
+            <div class="flex-grow min-w-0">
+                <a href="/stk/qh/16063.html" target="_blank" class="block group">
+                    <h3 class="text-base md:text-lg font-bold text-gray-800 group-hover:text-red-600 transition-colors leading-snug line-clamp-2">
+                        2025年公务员多省联考《申论》（青海行政执法卷）真题试卷及答案【含解析】
+                    </h3>
+                </a>
+                <p class="mt-2 text-sm text-gray-500 line-clamp-2">2025年公务员多省联考《申论》（青海行政执法卷）真题试卷及答案【含解析】
+材料一
+&ldquo;你看这梯田一圈一圈，像池塘里的涟漪，层层荡开，非常漂亮。&rdquo;站在定川村的山头，A市农业农村局马局长指着已经建成的高标准农田说。举目四望，山横黛，田绕山，碧绿轻盈的马铃薯苗正在田中茁壮成长，随高标准农田配套修建的&ldquo;田间生产路&rdquo;起伏于山间，延展向远方。在高标准农田建设上，A市立足当地实际，组织设计单位扎实摸底勘察，打破行政界限，整山系、整流域推进实施。&ldquo;高标准农田消除了界埂沟渠，不仅增加了种植面积，而且集中连片，为新的农田经营方式创造了便利。&rdquo;马局长说。
+马铃薯种植是当地传统的主导产业。&ldquo;我们以前人工点种，一天下来一人也只能点一亩。&rdquo;定川村村民老秦说，&ldquo;现在田间路宽了，大型机械也能开进田了，一天能种40多亩，而且每亩可以种4200株左右。&rdquo;A市市政府引导种植大户牵头成立马铃薯种植合作社，在自愿的前提下，吸引农户以土地经营权入社，合作社与农户签订收购合同，给农户提供种子和机械，指导农户按照标准进行种植。
+在定川村智慧农田服务中心，几位年龄较大的村民正在学习如何用手机浇地。打开手机应用软件，简单几步操作后，通过中心墙上的大屏幕可以直观地看到伸缩式喷灌连接杆缓缓地伸出来，喷头旋转喷洒。这种喷灌设施不仅可以喷洒水，还可以喷洒调配好的肥料和药物。中心旁边有一块儿被栏杆围起的场地，分布着土壤墒情监测仪、物联网虫情信息采集设备等智慧农业设施。&ldquo;这些设备收集到的信息都会汇集到软件上，农业技术员分析研判后在手机上发布灌溉、施肥、除虫等指导意见，农民只要点点手机，就能精准管理上千亩农田。&rdquo;马局长说，&ldquo;智慧农田服务中心让高标准农田有了&lsquo;大脑&rsquo;，我们正在全市逐步推广。&rdquo;
+为确保高标准农田发挥长久效应，A市严格执行国家关于坚决遏制耕地&ldquo;非农化&rdquo;&ldquo;非粮化&rdquo;政策，出台了高标准农田建设项目管理办法等文件，要求任何单位和个人不得毁损、擅自占用高标准农田或改变高标准农田用途。&ldquo;市里统筹&lsquo;建、用、管&rsquo;一体，建立县、乡、村、组四级网格长的建后管护新机制。&rdquo;市农业农村局农田建设与耕地质量保护科罗科长说。目前A市已经划定各个网格管理区域，为每个网格都聘请了管护员，逐级落实管护责任主体。同时，A市农业农村、自然资源等部门加大执法力度，随机开展抽查检查，畅通举报渠道，公开监督投诉电话，对发现的各类违法违规问题依法依规严肃查处。
+近年来，A市加大科研投入力度，建成了一批集研发、教学和生产为一体的马铃薯种薯培育基地。&ldquo;随着高标准农田建设的迅速推进，打造现代化的马铃薯产业发展体系成为我市迫在眉睫的任务。&rdquo;马局长说，&ldquo;市里围绕马铃薯种植，上溯下延，聚焦繁育、种植、储存、加工等关键环节，不断进行技术攻坚。&rdquo;现在A市每年生产的五百多万吨鲜薯，一部分作为良种向外销售推广出去，其余作为原料进入当地淀粉生产厂进行深加工，一个个马铃薯正在串起金色的产业链。&ldquo;我们公司年加工鲜薯9万多吨，生产薯产品1.4万吨，销售总额达1.08亿元。近年来，我们持续延伸产业链条，开发了流汁宽粉、马铃薯纤维等多种产品，进一步增加了企业的经济效益。&rdquo;某淀粉加工有限公司柳经理说。
+产业兴带来人气旺。以前定川村的年轻人都去外面发展，村子冷清得很。&ldquo;现在我们合作社年轻人越来越多，仅去年就有十来名年轻人从城镇回来工作。这些人大部分受过高等教育，他们带回了新技术、新观念。&rdquo;定川村马铃薯专业合作社杜经理说。这些年轻人经常随手拍一些定川马铃薯种植的短视频发到网上，自豪地宣传家乡的特色农业，吸引不少商家前来合作。&ldquo;高标准农田建设一头连着国家的粮食安全，是实现高质量发展的重要保障，一头连着百姓的增产增收，是实现美好生活的坚实基础。&rdquo;马局长说，&ldquo;通过建设高标准农田，我们激活了农村的&lsquo;一池春水&rsquo;。&rdquo;山，还是那座山；地，依旧是那片地。从粮田到良田，如今的A市&ldquo;鲜活&rdquo;了起来，溢满勃勃生机。</p>
+            </div>
+            <span class="px-2.5 py-1 bg-red-50 text-red-600 text-[10px] sm:text-xs rounded border border-red-100 whitespace-nowrap shrink-0 mt-1">
+                青海
+            </span>
+        </div>
+        
+        <div class="flex flex-wrap items-center justify-between mt-4 pt-4 border-t border-gray-50 gap-y-3">
+            <div class="flex flex-wrap items-center gap-3 sm:gap-5 text-xs sm:text-sm text-gray-500">
+                <span class="flex items-center whitespace-nowrap">
+                    <i class="fa-regular fa-eye mr-1.5 text-gray-400"></i>324
+                </span>
+            </div>
+            
+            <a href="/stk/qh/16063.html" target="_blank" class="px-4 py-1.5 h-8 md:h-9 bg-white border border-gray-200 text-gray-700 rounded hover:text-red-600 hover:border-red-200 transition-colors text-xs sm:text-sm flex items-center justify-center whitespace-nowrap shrink-0 shadow-sm">
+                立即查看
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white rounded-lg shadow-sm overflow-hidden border border-gray-200 hover:shadow-md transition-all duration-300 mb-4">
+    <div class="p-4 md:p-6">
+        <div class="flex items-start justify-between mb-3 gap-4">
+            <div class="flex-grow min-w-0">
+                <a href="/stk/ln/16062.html" target="_blank" class="block group">
+                    <h3 class="text-base md:text-lg font-bold text-gray-800 group-hover:text-red-600 transition-colors leading-snug line-clamp-2">
+                        2025年辽宁省公务员多省联考《申论》真题试卷及答案【含解析】（2套）
+                    </h3>
+                </a>
+                <p class="mt-2 text-sm text-gray-500 line-clamp-2">　　2025年公务员多省联考《申论》(辽宁A卷)真题试卷及答案【含解析】
+　　2025年公务员多省联考《申论》(辽宁B卷)真题试卷及答案【含解析】&nbsp;
+2025年公务员多省联考《申论》（辽宁A卷）真题试卷及答案【含解析】
+材料一
+建于明代重修于清康熙年间的顾庄关帝庙，作为C市的历史文化遗产之一，见证了时光的流逝，承载着丰富的历史文化内涵。
+近日，中国生物多样性保护与绿色发展基金会（简称&ldquo;中国绿发会&rdquo;）的生物多样性保护工作组，在这座庙宇附近发现了一片可能在常人看来是&ldquo;荒地&rdquo;的区域，竟然充满了生机勃勃的生物多样性。显然，这里已经有一段时间无人管理了。恰是这种&ldquo;放任自然&rdquo;，人们却惊喜地发现了各种各样的小虫子，一群麻雀也找到了食物&mdash;&mdash;生长在这里的&ldquo;狗尾巴草&rdquo;种子和小虫子。
+这片&ldquo;荒地&rdquo;所展示的生物多样性提醒人们，即使在喧嚣的城市中，自然的生命力依然坚韧不拔，也给予一次让人们更加关注和保护城市中自然环境的契机&mdash;&mdash;少一点勤快地拔草，多一份自然生态，让人与自然和谐共生。这也是中国绿发会一直以来所坚持的&mdash;&mdash;促进生物多样性保护和可持续绿色发展。关帝庙附近的这片&ldquo;荒地&rdquo;让人们看到了一个更加美好的可能性，即一个充满生机和多样性的城市&ldquo;再野化&rdquo;图景。
+所谓城市&ldquo;再野化&rdquo;，是指将城市空间重新设计和管理，以促进自然生态系统的恢复，让城市与自然环境更好地融合，是通过让城市绿地和公园更为自然，支持本地植物和野生动物的生长，减少化学农药的使用，鼓励城市居民与自然互动等，促进人与自然和谐共生，推动城市朝着更可持续和生态友好的方向发展。
+2020年7月，首次见到小郭，是在城市荒野工作室的生态修复项目现场&mdash;&mdash;C市小天桥地区宜泽苑的5亩地。他认识这里的所有动植物，并熟知其习性。
+&ldquo;和一些污染治理类生态修复项目最大的不同点在于，我们恢复的是生态系统的结构与功能。&rdquo;小郭认为，城市生态修复十分紧迫，虽然城市绿化率越来越受到重视，但质量并没有引起足够关注，多数仍以园林植物种植为导向，且没有入侵风险评估；种植缺乏乡土物种，没有依据生态系统的结构与功能设计，不能为城市中的野生动物提供食物与栖息地，是动物眼中的&ldquo;绿色荒漠&rdquo;。
+2015年，小郭在C市关于乡土物种保护公益讲座中，向生态环境局介绍了&ldquo;城市生态保育&rdquo;理念，张局长非常认同，并支持小郭进行试验。在宜泽苑生态保育区项目中，小郭及其团队实践了将场地先变成&ldquo;次生裸地&rdquo;&mdash;&mdash;调整、移除原有绿化，再以大量符合自然演替规律的人工干预形式重建生物群落，加速大自然的次级演替。
+&ldquo;为了让试验更有抓手，我们局的专家和小郭工作室进行了深入调研与考察。&rdquo;张局长说，&ldquo;我们了解到，在香港505座人造建筑上，有1275种附生植物，它们几乎不需要人为干预或照料就能自然生长，形成了丰富的植物群，并呈现出了一个特殊的栖息地。&rdquo;
+小郭认为，在大型城市生物多样性恢复领域，虽然一些城市积累了大量依靠自然主动恢复的经验，但许多国外经验无法套用。因为我国的中大型城市规模远大于大多数同级别的国外城市，且城市周围的自然植被在历史上受到了较严重的人为干预，难以依靠物种自然扩散的方式恢复生态系统结构与功能。如果放任&ldquo;自然恢复&rdquo;，结果很可能造成场地被入侵的植物占满。&ldquo;因此，我国城市的生态修复应注重生态重建，先是人工引种缺失的乡土植物，形成适宜生境后，再引入具有重要生态功能但无法自然迁移至项目地的动物，如鱼类、两栖动物及扩散能力较差的昆虫等，辅助后期生态系统的稳定与自我循环。&rdquo;小郭说。
+这一构想在宜泽苑项目中被充分实践，场地在3年后基本形成了接近C市本地自然环境的动植物群落。&ldquo;稳定的生态系统形成后，物种多了起来，入侵物种不再能构成威胁，我们的专业人员却显得没那么专业了。&rdquo;张局长感叹道，&ldquo;为此，局里向社会广发英雄帖，吸引更多领域的人来共建这个小生态。X大学的科研团队同我们达成共识，派出专家帮助我们提升专业水平。&rdquo;接着，城市荒野工作室又提出&ldquo;貔貅原则&rdquo;，项目场地&ldquo;只进不出&rdquo;&mdash;&mdash;园林所有&ldquo;垃圾&rdquo;都不外运，枯木任其自然腐朽，由真菌与甲虫分解；枯草和树叶任其自然凋落并形成落叶层。项目场地出现了新的土壤层，持续的生态调控促进了生态系统的平衡，进而实现自我更新与循环，并将绿化养护成本降到一半左右。作为C市第一个成功的城市生物多样性恢复案例，宜泽苑项目还为城市居民尤其是孩子提供了一块珍贵的、可以直观认识生态系统的自然教育场地。
+之后，市生态环境局和小郭工作室开展了更广泛而深入的合作，从校园绿化到农村人工湿地，从郊野公园到山区的毛竹林等生态修复，越来越多的人参与到城市&ldquo;再野化&rdquo;工作中，通过持续的生物多样性恢复与研究，进而将C市塑造成&ldquo;生态之城&rdquo;。
+&ldquo;城市荒野工作室让我看到了一种真正实现人与自然和谐相处的可能性，还原出一种人与自然互惠式的治愈图景。&rdquo;张局长说，&ldquo;对于人与自然的未来，城市既是问题，也是解决方案。&lsquo;再野化&rsquo;实际是我们对城市生态治理工作的一种反思，一种&lsquo;否定之否定&rsquo;，一种更高级的回归。&rdquo;</p>
+            </div>
+            <span class="px-2.5 py-1 bg-red-50 text-red-600 text-[10px] sm:text-xs rounded border border-red-100 whitespace-nowrap shrink-0 mt-1">
+                辽宁
+            </span>
+        </div>
+        
+        <div class="flex flex-wrap items-center justify-between mt-4 pt-4 border-t border-gray-50 gap-y-3">
+            <div class="flex flex-wrap items-center gap-3 sm:gap-5 text-xs sm:text-sm text-gray-500">
+                <span class="flex items-center whitespace-nowrap">
+                    <i class="fa-regular fa-eye mr-1.5 text-gray-400"></i>345
+                </span>
+            </div>
+            
+            <a href="/stk/ln/16062.html" target="_blank" class="px-4 py-1.5 h-8 md:h-9 bg-white border border-gray-200 text-gray-700 rounded hover:text-red-600 hover:border-red-200 transition-colors text-xs sm:text-sm flex items-center justify-center whitespace-nowrap shrink-0 shadow-sm">
+                立即查看
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white rounded-lg shadow-sm overflow-hidden border border-gray-200 hover:shadow-md transition-all duration-300 mb-4">
+    <div class="p-4 md:p-6">
+        <div class="flex items-start justify-between mb-3 gap-4">
+            <div class="flex-grow min-w-0">
+                <a href="/stk/jx/16061.html" target="_blank" class="block group">
+                    <h3 class="text-base md:text-lg font-bold text-gray-800 group-hover:text-red-600 transition-colors leading-snug line-clamp-2">
+                        2025年公务员多省联考《申论》（江西省市卷）真题试卷及答案【含解析】
+                    </h3>
+                </a>
+                <p class="mt-2 text-sm text-gray-500 line-clamp-2">2025年公务员多省联考《申论》（江西省市卷）真题试卷及答案【含解析】
+材料一
+&ldquo;现在的调研越来越规范了，都是带着问题来，实地看情况，然后协调相关部门帮助解决。书面调研也不再对字数有硬性要求，而是统一下发模板，大家只需填上相关数据，逐条列出问题、工作方向就行，更加简洁了。&rdquo;E县来水乡党委阳书记说。不久前，县领导带着调研组来来水乡调研农村基础设施建设，调研后帮助乡里硬化了12公里道路、改造升级了三个村的自来水管道。&ldquo;和从前不一样了，我们现在是盼着领导来调研。&rdquo;阳书记说。
+转变源自E县制定的&ldquo;做实每一项&rdquo;调研工作机制。县委在调研工作机制中融入&ldquo;基层评、群众评、数智评&rdquo;的&ldquo;三位一体&rdquo;评价体系，客观公正评价党员干部开展调查研究工作情况，激励干部调查走深、研究落实。县纪委将&ldquo;做实每一项&rdquo;调研工作成效纳入考核，每年集中检查县直单位和部门开展调研工作情况，细化考核标准，采用积分制评估县直单位调研成效，紧盯调研活动中的形式主义，督促主要领导规范本单位、本部门调研工作。&ldquo;现在的调研需求坚持轻车简从，干部们必须下足真功夫，扑下身子、沉到一线，把情况摸实摸透，做深做实。&rdquo;县纪委赵书记表示，&ldquo;接下来，我们将持续紧盯调研工作，抓好监督，查处不规范调研等问题，为基层减负松绑。&rdquo;
+说到调研风气的变化，E县福春镇党委孙书记也感触颇深。他坦言，以前的一些调研活动重点在于提交高要求的调研文章，这不仅给基层干部增加了负担，还让工作流于表面。&ldquo;现在，我们按照&lsquo;做实每一项&rsquo;的调研工作要求，让干部真正沉下去发现问题，将群众急难愁盼、镇村发展等重点难点转化为调研课题，然后想办法去解决。&rdquo;为此，福春镇梳理了一批调研事项，由镇干部立足村情实际、群众所盼、干部所能、职责所在，围绕招商引才、低效土地盘活等项目化工作开展调研，让干部把更多精力聚焦到镇村经济社会发展上，减少低效调研。前不久，镇里就将黄沙村的&ldquo;招引服务车厘子项目落地&rdquo;纳入村调研规划，通过协调网格团队、镇村农业骨干、县农业农村局专家组建调研组，帮助车厘子项目成功落地。过去一年，福春镇12个调研主题全部转化落地。截至2024年底，E县形成了特色商业外摆打造、汽车零部件行业资源共享等一大批接地气、解民忧的调研成果，全县各级党员干部的调研课题和认领难题办结率超95%。
+不久前，一个由县生态环境、卫生、住建等部门共同组成的调研组就生活垃圾分类管理进行调研。调研组先后在社区里的厨余垃圾投放点、环保小屋同居民交流，并前往多处调研。&ldquo;调研组直奔一线查看生活垃圾的分类处理过程，和我们面对面了解情况，从全流程操作到我们的工作细节，问的问题都很实在，我们也没啥额外的负担。&rdquo;垃圾处理场工作人员小马介绍。调研发现，部分居民对生活垃圾分类嫌麻烦，不够自觉，生活垃圾分类的设施和网点基本齐备，但分类分拣设备还不够完善，处理能力有待提高。县生态环境局赵局长说：&ldquo;我们将出台针对性的整改措施，提高生活垃圾处理能力，明确主体责任，落实奖惩制度，真正解决生活垃圾分类及处置问题。&rdquo;
+在此次调研开展前，县生态环境局按&ldquo;做实每一项&rdquo;调研机制的规定，提交了调研计划事项申报表。在这张表上，调研名称、计划开展时间、牵头单位和参加单位、开展方式及对象范围、开展依据等信息一目了然。&ldquo;县里对到基层督查、检查、调研严格执行审批制度，确保调研的指向性和实效性。&rdquo;赵局长表示。除了对单独部门的调研作出规定，E县还要求各部门各单位加强沟通协调，尽可能联合开展督查检查调研。&ldquo;一次调研就是一次全面体检，这样可以避免同一件事反复调研。&rdquo;调研组出发前多次与发展改革、自然资源、商务和交通运输等部门沟通，列出各方关注的重点问题。
+&ldquo;调研成果落了地，解决了问题，调研工作才能谈得上做实。&rdquo;赵书记说。</p>
+            </div>
+            <span class="px-2.5 py-1 bg-red-50 text-red-600 text-[10px] sm:text-xs rounded border border-red-100 whitespace-nowrap shrink-0 mt-1">
+                江西
+            </span>
+        </div>
+        
+        <div class="flex flex-wrap items-center justify-between mt-4 pt-4 border-t border-gray-50 gap-y-3">
+            <div class="flex flex-wrap items-center gap-3 sm:gap-5 text-xs sm:text-sm text-gray-500">
+                <span class="flex items-center whitespace-nowrap">
+                    <i class="fa-regular fa-eye mr-1.5 text-gray-400"></i>375
+                </span>
+            </div>
+            
+            <a href="/stk/jx/16061.html" target="_blank" class="px-4 py-1.5 h-8 md:h-9 bg-white border border-gray-200 text-gray-700 rounded hover:text-red-600 hover:border-red-200 transition-colors text-xs sm:text-sm flex items-center justify-center whitespace-nowrap shrink-0 shadow-sm">
+                立即查看
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white rounded-lg shadow-sm overflow-hidden border border-gray-200 hover:shadow-md transition-all duration-300 mb-4">
+    <div class="p-4 md:p-6">
+        <div class="flex items-start justify-between mb-3 gap-4">
+            <div class="flex-grow min-w-0">
+                <a href="/stk/js/16060.html" target="_blank" class="block group">
+                    <h3 class="text-base md:text-lg font-bold text-gray-800 group-hover:text-red-600 transition-colors leading-snug line-clamp-2">
+                        2025年江苏省公考《申论》真题试卷及答案【含解析】（3套）
+                    </h3>
+                </a>
+                <p class="mt-2 text-sm text-gray-500 line-clamp-2">　　2025年江苏省公考《申论》(A、乡镇选调卷)真题试卷及答案【含解析】
+　　2025年江苏省公考《申论》(B卷)真题试卷及答案【含解析】
+　　2025年江苏省公考《申论》(C卷)真题试卷及答案【含解析】&nbsp;
+2025年江苏省公考《申论》（A、乡镇选调卷）真题试卷及答案【含解析】
+材料一
+开谈不说《红楼梦》，读尽诗书也枉然。文学巨匠曹雪芹用一部怀金悼玉的《红楼梦》，写尽世间盛衰荣辱、人生悲欢离合，绵延二百余年而长盛不朽。如今，在&ldquo;世界文学之都&rdquo;南京的江宁织造博物馆&mdash;&mdash;红楼文化滥觞之地，又有了打开《红楼梦》的另一种方式。
+&ldquo;没想到能通过如此独特的方式进入曹雪芹笔下的世界！&rdquo;2024年8月9日晚，00后观众小田走出南京江宁织造博物馆，仍沉浸在深深的震撼之中，特别是在&ldquo;宝钗&rdquo;为她披上披风的一刹那，她真切地感受到了文学的力量与温度。
+小田所体验的是《大梦&middot;红楼》沉浸式展陈空间，这场设置在世界文学之都的别出心裁的文化盛宴，吸引着众多年轻市民和游客参与。&ldquo;仅仅开放两周就已经有观众五刷了，市场展现出的热情远超我们预期！&rdquo;南京W数字科技公司陈经理感慨道，&ldquo;这便是经典作品独有的魅力。&rdquo;
+《大梦&middot;红楼》是全国首个以《红楼梦》为主题的全场域行进式近景沉浸体验项目。它从曹雪芹的视角，引领观众以第一人称开启60分钟的太虚幻境之旅。项目采用多线并行、穿插叙事的方式，在2000平方米的空间内设置了3大沉浸展区、4条不同的观众动线以及20个原著经典情节的还原。观众先领取披风，依据对应的&ldquo;木石前盟&rdquo;（黛玉）、&ldquo;金玉良缘&rdquo;（宝钗）等主题选择探索路径。体验过程中没有固定座位，观众可以跟随喜爱的角色自由行走并近距离互动。&ldquo;仿佛看着这些角色在自己眼前真实地活了一遍。&rdquo;有观众在社交平台分享自己的感受。
+&ldquo;在2019年南京申报世界文学之都的最后环节，需提交一份300字以内的介绍，其中唯一提及的文学作品就是《红楼梦》，而江宁织造府又是曹雪芹的诞生地，我们期望通过数字化的方式、沉浸式的玩法以及艺术化的表现形式，让《红楼梦》以全新面貌展现在世人面前。&rdquo;陈经理表示。自7月20日试运营以来，《大梦&middot;红楼》吸引了众多参与者，一些原本对《红楼梦》了解不深的年轻人体验后也决定回去重读原著。目前，该项目在各大平台上均获得较高评分，在多个榜单中名列前茅。
+&ldquo;您好，我们可以对首诗吗？&rdquo;当你行走在西安时，遇到有人身着汉服跟你这样打招呼，请不必吃惊，这是古都正在兴起的一种&ldquo;潮玩&rdquo;方式。只需调动知识储备，你便可与对方来一场酣畅淋漓的诗词比拼。
+西安，一座诗歌之城。唐代时，无数文人骚客到访长安，或吟诗作赋，或对酒当歌，留下了数不胜数的诗词名篇。如今，在西安大唐不夜城、钟鼓楼广场等地，身着古装的&ldquo;对诗人&rdquo;不时可见。他们与路人以诗歌之名相逢，共赴诗意盎然的时光，激活了心中日用而不觉的文化基因。
+随着越来越多游客慕名而来，一些西安市民也开始走上街头，自发加入&ldquo;对诗人&rdquo;的行列。自去年8月起，原本在一家饭店打工的小赵拿起手机，每晚来到大唐不夜城开启对诗直播。他为自己的直播账号取名&ldquo;小陕西&rdquo;，希望让游客感受三秦大地和古都长安的别样魅力。
+&ldquo;向南望，秦岭巍巍，向北看，大雁塔就在眼前。站在这里，和游客一起吟诵&lsquo;慈恩塔下题名处，十七人中最少年&rsquo;&lsquo;云横秦岭家何在？雪拥蓝关马不前&rsquo;等诗句，就像古人来到了我们身边，这种感觉非常美妙。&rdquo;小赵说。
+&ldquo;以前，很少有游客知道&lsquo;兰陵美酒郁金香&rsquo;的下句，而现在能回答的人越来越多。有小朋友这次对不上来，会相约再来找我对第二次。&rdquo;扮演李白的演员小董说。据他观察，游客对诗词的兴趣和储备量在显著增长。&ldquo;诗词能带给人智慧与启迪，在快节奏的当下，人们越来越珍视传统文化的力量。&rdquo;某大学社会学院肖教授说，&ldquo;对诗贴近年轻人、更接地气，让诗词走出课本、活了起来，&lsquo;跟着书本去旅行&rsquo;正成为潮流，诗词文化内涵丰富了旅游的参与与体验，增强了游客的情感共鸣。&rdquo;</p>
+            </div>
+            <span class="px-2.5 py-1 bg-red-50 text-red-600 text-[10px] sm:text-xs rounded border border-red-100 whitespace-nowrap shrink-0 mt-1">
+                江苏
+            </span>
+        </div>
+        
+        <div class="flex flex-wrap items-center justify-between mt-4 pt-4 border-t border-gray-50 gap-y-3">
+            <div class="flex flex-wrap items-center gap-3 sm:gap-5 text-xs sm:text-sm text-gray-500">
+                <span class="flex items-center whitespace-nowrap">
+                    <i class="fa-regular fa-eye mr-1.5 text-gray-400"></i>511
+                </span>
+            </div>
+            
+            <a href="/stk/js/16060.html" target="_blank" class="px-4 py-1.5 h-8 md:h-9 bg-white border border-gray-200 text-gray-700 rounded hover:text-red-600 hover:border-red-200 transition-colors text-xs sm:text-sm flex items-center justify-center whitespace-nowrap shrink-0 shadow-sm">
+                立即查看
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white rounded-lg shadow-sm overflow-hidden border border-gray-200 hover:shadow-md transition-all duration-300 mb-4">
+    <div class="p-4 md:p-6">
+        <div class="flex items-start justify-between mb-3 gap-4">
+            <div class="flex-grow min-w-0">
+                <a href="/stk/hn/16059.html" target="_blank" class="block group">
+                    <h3 class="text-base md:text-lg font-bold text-gray-800 group-hover:text-red-600 transition-colors leading-snug line-clamp-2">
+                        2025年公务员多省联考《申论》（湖南行政执法卷）真题试卷及答案【含解析】
+                    </h3>
+                </a>
+                <p class="mt-2 text-sm text-gray-500 line-clamp-2">2025年公务员多省联考《申论》（湖南行政执法卷）真题试卷及答案【含解析】
+材料一
+&ldquo;&lsquo;三资&rsquo;（资产、资源、资金）治理不仅关系到村民富不富，也关系到村庄美不美。&rdquo;E市水北镇杨庄村党支部书记说，&ldquo;&lsquo;三资&rsquo;治理就是要摸清家底，规范使用，盘活资源。落实到村里，主要是测量盘点，把现有资源搞&lsquo;活&rsquo;。通过治理，不仅资产明晰了，资源变现了，资金到位了，而且民心稳了，风气正了，村庄面貌也随之焕然一新。&rdquo;
+杨庄村属于典型的城边村，村内企业占地较多，但过去一段时间，&ldquo;三资&rdquo;问题一直困扰着干部和群众。&ldquo;不少地块都是本村村民在承包，但由于大伙签订合同的背景不一样，价格也存在差异，群众之间又有攀比心理，所以工作一直很难推进。&rdquo;杨庄村党支部书记介绍，&ldquo;一旦开展&lsquo;三资&rsquo;清查，就要推翻很多过去已经签好的合同，涉及到村里很多企业的资金问题，要让商户和村民都接受、配合，的确很不容易。&rdquo;
+近年来，借着市里乡村振兴工作计划&ldquo;三资&rdquo;治理专项实施的契机，杨庄村在市农业农村局指导下多次召开村&ldquo;两委&rdquo;联席会议，讨论制定了&ldquo;三资&rdquo;清查方案，成立了&ldquo;三资&rdquo;清查工作小组。
+清查的第一步，就是摸清家底。为确保公正公开，杨庄村采取实地测量的方式，邀请企业方、测量方、村干部、村民代表等多方同时在场进行土地测量，测量结果需得到多方认可，在公示无异议后才能生效。&ldquo;这是一项为村为民的好政策，就先从我家的大棚开始吧。&rdquo;党员老纪不仅第一个接受实地测量，第一个重新签署合同、缴纳承包费，还主动加入工作小组，负责土地测量工作。像老纪一样，全村54名党员充分发挥先锋模范作用，以实际行动支持&ldquo;三资&rdquo;治理工作。在他们的影响下，原本心存疑虑的村民逐渐转变态度，纷纷配合入户进企实地测量，捋顺合同、明晰债权债务，开展企业租赁合同续签、改签等工作，使清查工作得到了有序推进。
+自治理专项开展以来，E市进一步强化职能部门的对接、指导责任，及时督导镇村两级落实好主体责任，着力推动治理工作走深走实。截至目前，共清收各类闲置或被侵占的机动地、集体建设用地、四荒水面等10769亩，盘活15167亩，增收2832万元。摸排合同35194份，规范问题合同10344份，清收债权6418笔，金额共计6840万元。
+在动态清查农村集体&ldquo;三资&rdquo;底数的同时，E市也在不断完善相应的监管制度。坚持&ldquo;一村一账户&rdquo;，将村级财务委托镇级代管，村集体与镇级业务部门签订协议，村级实行报账员制度。在各乡镇（街道）设立农村财务委托代理服务中心，在坚持村级集体资产所有权、使用权、财务审批权不变和会计核算主体不变的前提下，统一管理村级账目，实现现金、账本、凭证&ldquo;三代管&rdquo;。将所有村级账户纳入&ldquo;银农直联&rdquo;网络监管平台，依托平台对村集体资金实行全程留痕闭环管理，做到干部不经钱、会计不见钞，切实杜绝以往村集体现金交易难监管的现象。
+最近，水北镇法柳村的夜市成了当地居民的热门打卡地。每当夜幕降临，人们汇聚在此，不仅可以品尝近百种特色美食，还能观看灯光秀和演出。然而一年前，这里还是堆满建筑废料、生活垃圾的荒地，一到下雨天便污水横流。在&ldquo;三资&rdquo;治理专项实施过程中，这片荒地成为镇村干部关注的重点。镇村两级多次组织召开协商议事会，广泛征集干部和群众意见。&ldquo;隔壁杨庄村的夜市搞得挺红火的，我们是不是也可以搞？&rdquo;&ldquo;对啊，我们周边人流量大，这个优势可得好好利用！&rdquo;&hellip;&hellip;经充分研究论证，法柳村&ldquo;两委&rdquo;决定借助企业力量将荒地发展为夜市。水北镇第一时间将情况汇报给市农业农村局，并协助村&ldquo;两委&rdquo;将夜市招标信息发布至农村产权线上交易平台。
+&ldquo;几家企业竞价角逐，最终价高者得。与企业签订的合同中土地租金是一年26万元，超过了我们最初的预期。&rdquo;法柳村党支部杨书记说道，&ldquo;从申请报名到与企业签订土地租赁合同，前后也就半个多月时间。&rdquo;
+&ldquo;村里的这笔交易做得好啊，我们有活干，村里有钱挣，人气也旺了。&rdquo;53岁的夜市清洁员赵大姐说，她现在每月能增加3000元的收入。
+十年前，E市建成省内首家农村产权线上交易平台。多年来，E市积极探索市、镇、村三级农村产权交易体系，在市级成立农村产权交易中心，在乡镇（街道）设分中心，在村庄设信息点。同时，不断创新交易品种及服务方式，规范交易程序，完善市场监管，促进交易公开、公平、有序进行。
+随着数字技术的发展和农村资源要素活力的释放，去年，E市又对交易平台进行了升级。目前，所有项目均采取公开竞价、网上报名、阳光交易的模式，部分交易项目溢价超3倍，为农村集体资源变现发挥着更加便捷、积极的作用。</p>
+            </div>
+            <span class="px-2.5 py-1 bg-red-50 text-red-600 text-[10px] sm:text-xs rounded border border-red-100 whitespace-nowrap shrink-0 mt-1">
+                湖南
+            </span>
+        </div>
+        
+        <div class="flex flex-wrap items-center justify-between mt-4 pt-4 border-t border-gray-50 gap-y-3">
+            <div class="flex flex-wrap items-center gap-3 sm:gap-5 text-xs sm:text-sm text-gray-500">
+                <span class="flex items-center whitespace-nowrap">
+                    <i class="fa-regular fa-eye mr-1.5 text-gray-400"></i>281
+                </span>
+            </div>
+            
+            <a href="/stk/hn/16059.html" target="_blank" class="px-4 py-1.5 h-8 md:h-9 bg-white border border-gray-200 text-gray-700 rounded hover:text-red-600 hover:border-red-200 transition-colors text-xs sm:text-sm flex items-center justify-center whitespace-nowrap shrink-0 shadow-sm">
+                立即查看
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white rounded-lg shadow-sm overflow-hidden border border-gray-200 hover:shadow-md transition-all duration-300 mb-4">
+    <div class="p-4 md:p-6">
+        <div class="flex items-start justify-between mb-3 gap-4">
+            <div class="flex-grow min-w-0">
+                <a href="/stk/hb/16058.html" target="_blank" class="block group">
+                    <h3 class="text-base md:text-lg font-bold text-gray-800 group-hover:text-red-600 transition-colors leading-snug line-clamp-2">
+                        2025年公务员多省联考《申论》（湖北省市卷）真题试卷及答案【含解析】
+                    </h3>
+                </a>
+                <p class="mt-2 text-sm text-gray-500 line-clamp-2">2025年公务员多省联考《申论》（湖北省市卷）真题试卷及答案【含解析】
+材料一
+党的二十大报告指出，坚持系统观念。万事万物是相互联系相互依存的。我国是个发展中大国，仍处于社会主义初级阶段，正在经历广泛而深刻的社会变革，推动改革发展，调整利益关系，往往牵一发而动全身。我们要为前瞻性思考、全局性谋划提供科学思想方法。
+2024年11月，习近平总书记考察湖北，赋予我们&ldquo;在长江经济带高质量发展中奋勇争先，加快建成中部地区崛起的重要战略支点，奋力谱写中国式现代化湖北篇章&rdquo;的新使命，对湖北工作提出更高定位、更高标准、更高要求。
+2025年2月5日，湖北&ldquo;新春第一会&rdquo;发出加快建成支点的动员令，重点实施七大战略，整体提升七个能力：
+一是大力实施能级跨越战略，整体提升支点的战略支撑力。坚定不移推进总量能级跨越，实施投资扩量提质、消费扩容提能行动，加快构建现代金融体系、现代供应链物流体系、高标准市场体系，增强战略发展实力和战略服务功能。
+二是大力实施科创引领战略，整体提升支点的创新策源力。做大做强科技力量矩阵，滚动实施&ldquo;61020&rdquo;全链条攻关，加快攻克一批&ldquo;卡脖子&rdquo;关键核心技术。以&ldquo;71020&rdquo;高校创新体系为牵引，深化教育科技人才一体化改革，加快打造龙头引领、梯次发展的全域科技创新转化体系。
+三是大力实施产业倍增战略，整体提升支点的产业竞争力。加快推进传统产业高端化智能化绿色化升级，推动新兴产业、未来产业在重点领域聚势突破、布局抢滩。完善&ldquo;链长+链主+链创&rdquo;工作机制，加快促进产业聚链成群。着力培育壮大领军企业、龙头企业，打造企业雁阵梯队。
+四是大力实施枢纽提能战略，整体提升支点的开放辐射力。加快建设&ldquo;轨道上的湖北、水运上的湖北、航线上的湖北&rdquo;，以建设三个丝绸之路打造新时代&ldquo;九州通衢&rdquo;。大力开拓离岸、在岸业务，以离岸在岸一体化推动新时代&ldquo;九州通商&rdquo;。突出抓好标志性改革，持续优化营商环境，以高标准制度型开放推进新时代&ldquo;九州通融&rdquo;。
+五是大力实施美丽湖北战略，整体提升支点的生态承载力。深入推进长江大保护，持续优化调整产业结构、能源结构、运输结构、用地结构，全面推进绿色低碳发展。梯次推进美丽城市、美丽乡村、美丽山川建设，拓宽绿水青山与金山银山的转化通道，打造具有全国影响力的碳市场和碳金融中心。
+六是大力实施文化创新战略，整体提升支点的文化影响力。加强长江文化、荆楚文化、红色文化等特色资源保护传承和活化利用。围绕&ldquo;一幅美丽的画、一本厚重的书、一首激昂的诗、一座丰饶的园、一架通达的桥&rdquo;，擦亮长江三峡、太极武当、神农秘境等国际文旅名片，持续提高湖北文旅影响力和展示度。
+七是大力实施区域联动战略，整体提升支点的区域协同力。紧扣高质量、一体化两个关键，建立健全武汉、襄阳、宜昌&ldquo;金三角&rdquo;协同发展机制，带动长江中游城市群联动发展，加强与京津冀、长三角、粤港澳、成渝等区域合作。推动百强县进位、千亿县扩容，大力发展镇域经济，推进乡村全面振兴。</p>
+            </div>
+            <span class="px-2.5 py-1 bg-red-50 text-red-600 text-[10px] sm:text-xs rounded border border-red-100 whitespace-nowrap shrink-0 mt-1">
+                湖北
+            </span>
+        </div>
+        
+        <div class="flex flex-wrap items-center justify-between mt-4 pt-4 border-t border-gray-50 gap-y-3">
+            <div class="flex flex-wrap items-center gap-3 sm:gap-5 text-xs sm:text-sm text-gray-500">
+                <span class="flex items-center whitespace-nowrap">
+                    <i class="fa-regular fa-eye mr-1.5 text-gray-400"></i>385
+                </span>
+            </div>
+            
+            <a href="/stk/hb/16058.html" target="_blank" class="px-4 py-1.5 h-8 md:h-9 bg-white border border-gray-200 text-gray-700 rounded hover:text-red-600 hover:border-red-200 transition-colors text-xs sm:text-sm flex items-center justify-center whitespace-nowrap shrink-0 shadow-sm">
+                立即查看
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white rounded-lg shadow-sm overflow-hidden border border-gray-200 hover:shadow-md transition-all duration-300 mb-4">
+    <div class="p-4 md:p-6">
+        <div class="flex items-start justify-between mb-3 gap-4">
+            <div class="flex-grow min-w-0">
+                <a href="/stk/hlj/16057.html" target="_blank" class="block group">
+                    <h3 class="text-base md:text-lg font-bold text-gray-800 group-hover:text-red-600 transition-colors leading-snug line-clamp-2">
+                        2025年公务员黑龙江省多省联考《申论》真题试卷及答案【含解析】（2套）
+                    </h3>
+                </a>
+                <p class="mt-2 text-sm text-gray-500 line-clamp-2">　　2025年公务员多省联考《申论》(黑龙江省市卷)真题试卷及答案【含解析】
+　　2025年公务员多省联考《申论》(黑龙江县乡卷)真题试卷及答案【含解析】&nbsp;
+2025年公务员多省联考《申论》（黑龙江省市卷）真题试卷及答案【含解析】
+材料一
+电商温老板在某电商平台上销售蒙联牛油果已经7个年头。随着蒙联牛油果产业的迅猛扩张，温老板一半心思用在了市场上，另一半心思则放在了种植基地。&ldquo;因为市场的繁荣和种植户的欢喜都是我关心的。&rdquo;温老板经常这样感慨地说，一有空他就往蒙联县跑。
+蒙联县位于我国西南地区，这里雨量充沛，四季葱茏，境内水系发达，温度常年在22度左右，年平均日照高达2048小时，红色肥沃土壤下面是渗水性较好的岩石，既保证了果树喝饱水，又保证了根系正常呼吸，非常适合牛油果生长。温老板说：&ldquo;县里将牛油果从国外引来这里落户，是给这个洋水果找了个好的落脚地。&rdquo;
+2018年，牛油果产业被上升到蒙联县&ldquo;一县一品&rdquo;的战略地位，县里采取空地开发利用一批、土地调规种植一批、低效产业置换一批、茶园咖园套种一批、庭院经济发展一批等&ldquo;五个一批&rdquo;措施，分类推动牛油果扩面种植。蒙联县牛油果种植面积已达15万亩，产量上万吨，产值8亿元。牛油果产业已覆盖全县1.5万户、5万人，超过常住人口的五分之一。蒙联县已成为&ldquo;中国牛油果之乡&rdquo;，鲜果产量占国产牛油果的80%以上。牛油果名副其实地成为了当地的&ldquo;土特产&rdquo;。
+在蒙联县纳云镇南颂村牛油果提质增效实验示范基地，温老板见到了技术负责人老武。此时，他正带着技术人员巡查基地，进行收货前的&ldquo;果园打理&rdquo;。老武的公司，是以全镇九个村作为股东、以增加村集体经济为目的的服务型平台。老武对温老板说：&ldquo;相较于其他水果，牛油果种植确实技术含量高，管理难度大，这些年多亏有农业大学的技术团队常年驻扎在这里，不断研究摸索经验，从良种繁育、大田丰产、采后处理到精深加工，帮我们解决了许多问题，果子的产量、质量一年比一年好，今年果子普遍比较大，收成肯定不错。&rdquo;
+村民组长老苗这几天很高兴，他给温老板算了笔账：&ldquo;我家以土地入股的形式种植了20多亩牛油果，去年只有部分果树挂果，拿到10000多元分红，今年全部挂果，果子又比去年大，收入一定错不了，别人家也差不多。&rdquo;老苗兴奋地说，&ldquo;此外我还负责村里果树的总体管理统筹，大约还有2万多元收入。&rdquo;
+温老板在县城边上租的库房，到了采摘季，他在当地揽货后，每天要雇15个女工在这里进行分拣和打包，每个工人每天收入150元左右，温老板多半通过线上走货，日均出售上万单。按照每单4-6个果子计算，每天约有5万个牛油果通过温老板的网店，从蒙联快递到消费者手中。蒙联县牛油果生产联盟负责人非常感谢温老板和他的伙伴们，他说：&ldquo;光有生产不行，如果不能在消费端体现，货砸在手里，种的再好也是白搭。&rdquo;
+在蒙联县城的网红饮品店&ldquo;牛咖茶茶&rdquo;里，牛油果奶昔成为了人气爆品。这家由蒙联产业投资集团创立的饮品店，以牛油果、咖啡、茶叶为原材料，主打原生态，吸引了众多年轻消费者。
+某电商平台朱副总裁表示，&ldquo;百亿补贴&rdquo;等平台资源长期坚持向优质农货倾斜，优质品种、农业院校科研成果、地标农品等涉农好物是拼多多重点扶持对象，在年货节、农货节、丰收节等重大活动节点更是提供流量、补贴支持。&ldquo;我们将加大国产牛油果线上销售的扶持力度，助力这一新兴特色产业，让生产者、经营者、消费者共同分享红利。&rdquo;</p>
+            </div>
+            <span class="px-2.5 py-1 bg-red-50 text-red-600 text-[10px] sm:text-xs rounded border border-red-100 whitespace-nowrap shrink-0 mt-1">
+                黑龙江
+            </span>
+        </div>
+        
+        <div class="flex flex-wrap items-center justify-between mt-4 pt-4 border-t border-gray-50 gap-y-3">
+            <div class="flex flex-wrap items-center gap-3 sm:gap-5 text-xs sm:text-sm text-gray-500">
+                <span class="flex items-center whitespace-nowrap">
+                    <i class="fa-regular fa-eye mr-1.5 text-gray-400"></i>404
+                </span>
+            </div>
+            
+            <a href="/stk/hlj/16057.html" target="_blank" class="px-4 py-1.5 h-8 md:h-9 bg-white border border-gray-200 text-gray-700 rounded hover:text-red-600 hover:border-red-200 transition-colors text-xs sm:text-sm flex items-center justify-center whitespace-nowrap shrink-0 shadow-sm">
+                立即查看
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white rounded-lg shadow-sm overflow-hidden border border-gray-200 hover:shadow-md transition-all duration-300 mb-4">
+    <div class="p-4 md:p-6">
+        <div class="flex items-start justify-between mb-3 gap-4">
+            <div class="flex-grow min-w-0">
+                <a href="/stk/hnaa/16056.html" target="_blank" class="block group">
+                    <h3 class="text-base md:text-lg font-bold text-gray-800 group-hover:text-red-600 transition-colors leading-snug line-clamp-2">
+                        2025年公务员多省联考《申论》（河南市级卷）真题试卷及答案【含解析】
+                    </h3>
+                </a>
+                <p class="mt-2 text-sm text-gray-500 line-clamp-2">2025年公务员多省联考《申论》（河南市级卷）真题试卷及答案【含解析】
+材料一
+清晨，A区居民小陈准备烧饭，打开水龙头，清冽的自来水哗哗流出。这股来自13公里外B县最大饮用水源保护地三合水库的清泉，让A区3个街道的16万人&ldquo;解了渴&rdquo;。同饮一库水，得益于两地的同城化发展。
+A区和B县地域相连且同属C市，主城区相距不到20公里，A区人口众多、商贸发达，B县人文和生态资源丰富。2018年，在市政府主导下，两地签署战略合作协议，全力推动同城化发展，推进了80余项合作。
+B县中医院的骨科远近闻名，这两年，从A区到B县来看骨伤的患者明显增多了。A区商贸业发达，经常能看到成群结队的B县年轻人到A区逛街、消费。而B县的农家乐也很受A区居民欢迎，去年前往B县乡村游的A区游客占总量的50%。&ldquo;这几年两地开通了城际公交，实现了高速公路免费互通，两地的互联互通还在进一步加速，未来将新建、提升改造3条道路。&rdquo;A区交通运输局相关负责人介绍。
+2020年4月，两地组织部门签署了人才协同发展战略合作框架协议，建立年轻干部互派挂职机制。现挂职A区文旅局副局长的B县青阳街道办马副主任在漫步A区文创街区时，想到青阳特色美食街，突然冒出一个想法，&ldquo;两地各有优势，何不强强联手？&rdquo;想到就干，他与同事合作，促成A区与B县召开文旅共建联席会议，积极推动两地开展&ldquo;美食文创街区&rdquo;旅游营销活动，协同打造县域消费目的地。
+&ldquo;这几年，A区高速发展对B县的辐射带动正在逐步增强，两地产业互补性、协调性还在加深。&rdquo;B县孙县长表示，&ldquo;2024年，B县制造业投资增长超过50%，增速位列全市第一。在A区新兴产业带动下，一批与其紧密关联的新能源项目相继落地B县，不仅完善了产业结构，也带动了装备制造、光伏光电、电子信息等新兴产业投资。&rdquo;
+走进毗邻A区的B县黄龙工业园区，一栋栋现代化新厂房映入眼帘。近几年，该园区共落地企业218家，其中企业法人为A区籍的有86家。A区某面膜生产企业负责人表示，2020年看准两地同城合作机遇，她在B县投资建起了新工厂。在市场需求带动下，A区和B县之间已经形成了面膜上下游供应链企业紧密合作的生态圈。近期，两地的物流公司正积极谋划，在黄龙工业园区开展综合货运枢纽共建等项目。&ldquo;我们在黄龙工业园建有物流仓库，在此集货后，可通过A区中欧班列、水运发往全世界。&rdquo;A区某物流公司负责人说，在B县建仓成本低、发货效率高。
+B县某商业小区因地理位置优越、价格适中，项目一开盘就吸引了500余户A区市民前来投资置业。&ldquo;在A区赚钱，在B县生活。&rdquo;在A区做服装生意的小江选择将家安在B县，生活成本低、舒适度高，一家人在一起，幸福甜蜜。
+今年，B县人社部门帮助推广A区的&ldquo;找零工&rdquo;App，将A区实时响应的零工招聘信息推送到B县用户手中，已帮助1000余名B县籍务工人员在A区找到了打短工的机会。B县人社局就业科负责人说，家住B县城乡接合部的邹先生，忙时在家务农，闲时出门打工。这几年A区对零工需求很多，打包的、配货的、装运的，有时一干就是十天半个月，增加了不少收入。
+据统计，2019-2024年A区GDP增幅达31%，增幅高出B县约11个百分点。但在A区的带动下，B县二三产业协同驱动的经济增长方式逐渐形成，多项经济指标增速在C市9个区县中名列前茅，显示出强劲的发展势头。虽然2024年A区GDP增速仍然高于B县，但两地增幅的差距，已由去年的1.6个百分点缩小到了1.1个百分点，目前&ldquo;1+1&gt;2&rdquo;的区域发展格局初步形成。</p>
+            </div>
+            <span class="px-2.5 py-1 bg-red-50 text-red-600 text-[10px] sm:text-xs rounded border border-red-100 whitespace-nowrap shrink-0 mt-1">
+                河南
+            </span>
+        </div>
+        
+        <div class="flex flex-wrap items-center justify-between mt-4 pt-4 border-t border-gray-50 gap-y-3">
+            <div class="flex flex-wrap items-center gap-3 sm:gap-5 text-xs sm:text-sm text-gray-500">
+                <span class="flex items-center whitespace-nowrap">
+                    <i class="fa-regular fa-eye mr-1.5 text-gray-400"></i>530
+                </span>
+            </div>
+            
+            <a href="/stk/hnaa/16056.html" target="_blank" class="px-4 py-1.5 h-8 md:h-9 bg-white border border-gray-200 text-gray-700 rounded hover:text-red-600 hover:border-red-200 transition-colors text-xs sm:text-sm flex items-center justify-center whitespace-nowrap shrink-0 shadow-sm">
+                立即查看
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white rounded-lg shadow-sm overflow-hidden border border-gray-200 hover:shadow-md transition-all duration-300 mb-4">
+    <div class="p-4 md:p-6">
+        <div class="flex items-start justify-between mb-3 gap-4">
+            <div class="flex-grow min-w-0">
+                <a href="/stk/hba/16055.html" target="_blank" class="block group">
+                    <h3 class="text-base md:text-lg font-bold text-gray-800 group-hover:text-red-600 transition-colors leading-snug line-clamp-2">
+                        2025年公务员多省联考《申论》（河北A卷）真题试卷及答案【含解析】
+                    </h3>
+                </a>
+                <p class="mt-2 text-sm text-gray-500 line-clamp-2">2025年公务员多省联考《申论》（河北A卷）真题试卷及答案【含解析】
+材料一
+清晨，向阳街道周广社区里喧闹起来。&ldquo;民生微实事大家谈&rdquo;的展板前，街坊们围坐一处，居委会干部、物业公司代表也纷纷到场，热络&ldquo;开聊&rdquo;&mdash;&mdash;
+&ldquo;10栋门前的地闲着太可惜了！杂草丛生，影响市容市貌。&rdquo;一开场，社区发声人杨大姐率先提出了大家都关切的闲置地块问题。
+&ldquo;这次议事的主题是&lsquo;建设美丽家园&rsquo;，对于这个地块的利用，大家有什么好主意吗？&rdquo;随着本次&ldquo;民生微实事大家谈&rdquo;主持人、周广社区邵书记的提问，居民们纷纷建言献策。
+&ldquo;一半种上紫苏、一半种上辣椒，改造成花园式菜地。&rdquo;
+&ldquo;种出来的劳动成果，由咱们全体居民定期采摘。&rdquo;
+&ldquo;暑假期间，还可以组织亲子活动，让孩子们参与进来，感受农耕的苦与乐。&rdquo;
+经过一番热烈讨论，不仅解决办法有了，邻里相亲的温暖氛围也在大伙儿心间荡漾开。当邵书记宣布讨论结果时，现场掌声热烈、叫好声不断。
+每月两次的&ldquo;民生微实事大家谈&rdquo;活动，既是居民畅所欲言、共商共议的舞台，也是社区沟通民意、答疑解惑的平台。社区发声人负责提出最近大家关心的社区事务，居民共同讨论，提出初步解决建议。小区所面临的一桩桩急事、难事，都得到妥善解决。&ldquo;这样的议事机制非常好！大家坐在一起，像&lsquo;拉家常&rsquo;一样，想说什么就说什么，很多问题都得到了及时解决！&rdquo;杨大姐欣喜地说。
+去年，向阳街道举行了社区发声人聘任仪式，12名社区发声人正式&ldquo;持证上岗&rdquo;。这些社区发声人是根据热心于社区事务、群众基础好、具备良好沟通技巧和社区影响力等标准，通过自愿报名、社区推荐、公开选拔等方式，从每个社区选拔出来的。杨大姐是这次受聘的社区发声人之一，在周广社区生活了三十多年。杨大姐是个不折不扣的社区&ldquo;红人&rdquo;，她一直热心参与社区的公益活动，从电梯加装到处理居民纠纷，都可以看到她的身影。&ldquo;有了这个新身份，担子更重了，但覆盖面也更广，可以帮助更多群众去发声。&rdquo;杨大姐说，接下来她要努力提升自己的能力，充当好联系社区和居民的桥梁，为居民解决更多难事烦心事，增进邻里之间的信任与互助。
+&ldquo;家电坏了找&lsquo;益起&rsquo;。&rdquo;在万发社区，有一支&ldquo;益起&rdquo;志愿服务队伍，专门从事常见的家电维修，服务范围已覆盖全街道，名声也越来越响亮。这支队伍的成立源自万发社区发声人老陈和邻居们的一次闲聊。&ldquo;我家高压锅坏了，小区附近没有维修点，我都找过很多次了。&rdquo;周阿姨无奈地说道。她的话打开了大家的话匣子：&ldquo;我家的电视机也坏了，我一个星期都没看上电视。&rdquo;&ldquo;我家空调最近很吵，让人根本没办法睡。&rdquo;&hellip;&hellip;老陈这才发觉社区周边没有家电维修点。他把成立家电维修志愿服务队的想法告诉了社区书记老方，老方一听，立刻表示支持，当天就在社区微信群里发布了招募公告。很快，&ldquo;益起&rdquo;志愿服务队就成立了。&ldquo;社区发声人能从小处着手，收集&lsquo;微心愿&rsquo;，有助于及时打通社区治理的堵点。&rdquo;向阳街道办事处郭主任表示。
+目前，&ldquo;益起&rdquo;志愿服务队共有成员25名。&ldquo;社区发声人把居民的烦恼告诉我们，起到了很好的沟通作用。&rdquo;志愿者李先生说，&ldquo;能为大家解决一些小问题，我也很开心。&rdquo;随着服务范围的逐渐扩大，越来越多的居民知道了这支队伍。不少高龄老人提出了&ldquo;便民维修来到家门口&rdquo;的希望。老陈把他们的希望告诉了志愿服务队，经过多方协商，志愿服务队开展&ldquo;维修大篷车进社区&rdquo;活动，将&ldquo;小修小补&rdquo;搬到了居民家门口。</p>
+            </div>
+            <span class="px-2.5 py-1 bg-red-50 text-red-600 text-[10px] sm:text-xs rounded border border-red-100 whitespace-nowrap shrink-0 mt-1">
+                河北
+            </span>
+        </div>
+        
+        <div class="flex flex-wrap items-center justify-between mt-4 pt-4 border-t border-gray-50 gap-y-3">
+            <div class="flex flex-wrap items-center gap-3 sm:gap-5 text-xs sm:text-sm text-gray-500">
+                <span class="flex items-center whitespace-nowrap">
+                    <i class="fa-regular fa-eye mr-1.5 text-gray-400"></i>336
+                </span>
+            </div>
+            
+            <a href="/stk/hba/16055.html" target="_blank" class="px-4 py-1.5 h-8 md:h-9 bg-white border border-gray-200 text-gray-700 rounded hover:text-red-600 hover:border-red-200 transition-colors text-xs sm:text-sm flex items-center justify-center whitespace-nowrap shrink-0 shadow-sm">
+                立即查看
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white rounded-lg shadow-sm overflow-hidden border border-gray-200 hover:shadow-md transition-all duration-300 mb-4">
+    <div class="p-4 md:p-6">
+        <div class="flex items-start justify-between mb-3 gap-4">
+            <div class="flex-grow min-w-0">
+                <a href="/stk/hna/16054.html" target="_blank" class="block group">
+                    <h3 class="text-base md:text-lg font-bold text-gray-800 group-hover:text-red-600 transition-colors leading-snug line-clamp-2">
+                        2025年公务员多省联考《申论》（海南B卷）真题试卷及答案【含解析】
+                    </h3>
+                </a>
+                <p class="mt-2 text-sm text-gray-500 line-clamp-2">2025年公务员多省联考《申论》（海南B卷）真题试卷及答案【含解析】
+材料一
+二十多年来，尤其是自高质量发展建设共同富裕示范区以来，Z省为26个山区县量身定制&ldquo;一县一策&rdquo;，出台了一系列超常规政策，山区县驶入发展快车道。根据山区县分类动态调整机制，P县、H县和L县最近被调出&ldquo;山区26县&rdquo;，将享受另外的&ldquo;政策礼包&rdquo;。区县动态调整，看似简单地做&ldquo;减法&rdquo;，背后却蕴藏深意。
+长期研究山区县发展的省委党校龚教授认为，&ldquo;一县一策&rdquo;效用发挥，关键在于如何让政策从&ldquo;纸上&rdquo;落到&ldquo;地上&rdquo;。
+&ldquo;山区县突围，产业自强是关键。一方面，县里瞄准了扶持产业项目的优惠政策，早早谋划。&rdquo;P县发改局李局长透露，为申报2025年省市两级重大产业项目，2024年7月，县里就开始排摸梳理，目前已有280多个项目进入&ldquo;预备库&rdquo;。一旦项目申报窗口打开，会第一时间申报。另一方面，P县主动对接省市级部门以及专家资源，及时了解最新政策动态。截至目前，P县累计入选省&ldquo;千项万亿&rdquo;项目数在原26个山区县中位居前列；入选省重大产业项目数在全省县（市、区）中名列第四。
+同样是承接政策红利，H县借力&ldquo;一县一策&rdquo;，点燃了乡村休闲旅游的星星之火。&ldquo;当时的&lsquo;一县一策&rsquo;文件中，相关扶持政策多达30余项，我们从实际出发，抢抓政策红利，争取上级支持。&rdquo;县发改局许局长介绍，2022年初，省政府批复同意设立灵山省级旅游度假区，县里乘势升级了软硬件，推动运动休闲产业大发展。如今，灵山古道越野赛成为Z省知名越野跑品牌。2023年，灵山旅游度假区吸引国内外游客超15万人次，旅游总收入1亿元，带动本地农民共增收约233万元。
+春节过后，位于H县生态工业园的光启科技有限公司项目现场，8幢高5层的白色厂房陆续交付。H县生态工业服务中心王主任表示：&ldquo;县里土地资源紧缺，可以腾挪的空间非常少，要打破这一要素瓶颈，关键靠创新。我们园区仅3平方公里不到，由于面积小，横向拓展没有空间，主要培育&lsquo;上楼企业&rsquo;，向纵向空间要发展。&rdquo;空间小，意味着无法承载大项目。H县在多轮产业选择后，最终瞄准了光电产业。&ldquo;传统制造业厂房只有一层，而光电企业厂房可建到五六层，单位土地投资强度大、产出高，符合我县实际。&rdquo;H县经信局孙局长介绍。
+近年来，L县开辟了大健康、半导体、新能源、数字经济四个产业新赛道，高层次人才紧缺。为此，L县把人才工作&ldquo;嵌入&rdquo;招商工作，借重大产业招商项目集聚人才。比如大健康领域，成功招引了智亿科技股份有限公司这一行业领军企业入驻；在半导体产业领域，通过对接国内外知名半导体企业，吸引到了众多一流专家和工程师集聚，从而实现了链式招商。
+&ldquo;我们在全国10余所高校设立&lsquo;引才驿站&rsquo;。&rdquo;L县人才中心叶主任介绍，与高校创建&ldquo;订单班&rdquo;，针对企业所需专业和技能进行人才培养，极大解决了企业用人的难题。
+Z省发改委负责人表示，三个调出县不仅各项经济指标遥遥领先，而且不&ldquo;偏科&rdquo;。
+在P县，&ldquo;小萌宠&rdquo;催生共富&ldquo;大产业&rdquo;、&ldquo;三善工程&rdquo;开辟山区慈善助老新模式、电商赋能乡村共富路、&ldquo;红都&rdquo;文化助力革命老区奔共富等做法，或被列入省市级共富最佳实践，或成为省级首批共富实践观察点。</p>
+            </div>
+            <span class="px-2.5 py-1 bg-red-50 text-red-600 text-[10px] sm:text-xs rounded border border-red-100 whitespace-nowrap shrink-0 mt-1">
+                海南
+            </span>
+        </div>
+        
+        <div class="flex flex-wrap items-center justify-between mt-4 pt-4 border-t border-gray-50 gap-y-3">
+            <div class="flex flex-wrap items-center gap-3 sm:gap-5 text-xs sm:text-sm text-gray-500">
+                <span class="flex items-center whitespace-nowrap">
+                    <i class="fa-regular fa-eye mr-1.5 text-gray-400"></i>473
+                </span>
+            </div>
+            
+            <a href="/stk/hna/16054.html" target="_blank" class="px-4 py-1.5 h-8 md:h-9 bg-white border border-gray-200 text-gray-700 rounded hover:text-red-600 hover:border-red-200 transition-colors text-xs sm:text-sm flex items-center justify-center whitespace-nowrap shrink-0 shadow-sm">
+                立即查看
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white rounded-lg shadow-sm overflow-hidden border border-gray-200 hover:shadow-md transition-all duration-300 mb-4">
+    <div class="p-4 md:p-6">
+        <div class="flex items-start justify-between mb-3 gap-4">
+            <div class="flex-grow min-w-0">
+                <a href="/stk/gz/16053.html" target="_blank" class="block group">
+                    <h3 class="text-base md:text-lg font-bold text-gray-800 group-hover:text-red-600 transition-colors leading-snug line-clamp-2">
+                        2025年公务员多省联考《申论》（贵州B卷）真题试卷及答案【含解析】
+                    </h3>
+                </a>
+                <p class="mt-2 text-sm text-gray-500 line-clamp-2">2025年公务员多省联考《申论》（贵州B卷）真题试卷及答案【含解析】
+材料一
+如何让农民均等享受档案服务，W市走在了前面。作为全国第一批档案工作服务农村基层治理试点地区，W市在乡村档案管理工作上探索了近十年。
+目前，W市共有2166个行政村实行了&ldquo;村档乡管&rdquo;模式，占比73.4%，在此基础上建成了7家乡村档案馆。徽章档案、矾矿档案、蛮话档案&hellip;&hellip;这些藏在乡村档案馆里的特色档案，成为了当地最具辨识度的文化符号。
+乡村档案，不仅是岁月留痕，也蕴藏着发展动能。
+在C县马武镇乡镇档案馆150多平方米的空间里，竟藏有10447件档案。马武镇党政办主任兼档案馆馆长小方说：&ldquo;在农村，一份小小的档案可能是保障村民利益、化解矛盾纠纷的关键证据。&rdquo;2016年，村社档案收集不齐、保管不当带来的突出矛盾问题就引起了档案部门的关注。自此，一场村级档案的整理工作在W市乡镇间探索启动。
+2023年，马武镇档案馆建成投用。多年查询自己宅基地档案无果的王先生抱着试试看的心态又来查询，档案馆工作人员找到了一份1982年的老档案，里面就有王先生父亲的宅基地申请表和乡镇的批复。工作人员现场将相关材料复印给王先生，他家的宅基地终于有了合法身份。
+在童溪镇档案馆，还收藏有当地非遗传承人捐赠的戏曲盔头等珍贵的实物档案。&ldquo;实际上，实物档案具有不可复制性，代表一个地方的独特文化，是共同记忆的最好见证。&rdquo;C县委办档案科唐科长说。
+档案不一定要存在档案馆里，只要纳入档案管理，同样能发挥它的功能。在马武镇向阳村文博馆，每一件展品下面都贴了一个序列号。档案管理员给每一件实物档案贴上标签，然后存入电子档案管理系统。无论实物档案保存的位置多偏远，均可一键知全貌。
+矾石镇拥有600年明矾开采史。上世纪八九十年代矾矿衰微后，不少矿工带着采矿技艺走出去成长为企业家。矾石镇上有一家矾都矿石馆，里面收藏了600多件矿石样本，采集地遍布全国各地。这些矿石是由40多位矿老板从自己的矿山采集的，每一块矿石都记载了他们在外打拼的足迹，都在诉说一个创业故事。这些历史记忆连同实物档案一起，被纳入了电子档案管理系统。
+纳入管理的实物档案是在外的年轻人了解家乡历史最全面、快捷的通道。&ldquo;天光对应天亮，雪光对应黎明。&rdquo;出自奎溪镇土话馆保存的《乡谈杂字》，这是一本翻译当地土语的方言工具书。它被录入电子档案管理系统后，人们可以随时查询，当地的方言文化得以更广泛传播。
+在R县曹回镇，当地把档案工作融入到省级研学项目建设中。以档案中提取的曹回&ldquo;八大文化&rdquo;为内核，打造了进士文化园、花灯公园等系列历史文化项目，串起了&ldquo;档案故事&rdquo;，还编辑出版了《曹氏家训》等曹回本土书籍，年均接待研学人员5万多人。
+无独有偶，对历史档案的持续性发掘，赋予了C县矾石镇二次生命。矾石镇因明矾而兴，也因明矾而变，一度陷入沉寂。随后，矾石镇转型工业旅游开发，开启了申遗之路。当地组建团队，参考矾矿博物馆、矾都矿石馆等收藏的各类历史档案，编制了《矾矿申遗&middot;工业文化旅游可行性报告》等申遗材料。2017年，矾石镇获评&ldquo;国家工业遗产&rdquo;，2020年被评为国家地质公园。随着游客络绎而来，矾矿博物馆、矾都矿石馆也成为了网红打卡点和研学基地。</p>
+            </div>
+            <span class="px-2.5 py-1 bg-red-50 text-red-600 text-[10px] sm:text-xs rounded border border-red-100 whitespace-nowrap shrink-0 mt-1">
+                贵州
+            </span>
+        </div>
+        
+        <div class="flex flex-wrap items-center justify-between mt-4 pt-4 border-t border-gray-50 gap-y-3">
+            <div class="flex flex-wrap items-center gap-3 sm:gap-5 text-xs sm:text-sm text-gray-500">
+                <span class="flex items-center whitespace-nowrap">
+                    <i class="fa-regular fa-eye mr-1.5 text-gray-400"></i>426
+                </span>
+            </div>
+            
+            <a href="/stk/gz/16053.html" target="_blank" class="px-4 py-1.5 h-8 md:h-9 bg-white border border-gray-200 text-gray-700 rounded hover:text-red-600 hover:border-red-200 transition-colors text-xs sm:text-sm flex items-center justify-center whitespace-nowrap shrink-0 shadow-sm">
+                立即查看
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white rounded-lg shadow-sm overflow-hidden border border-gray-200 hover:shadow-md transition-all duration-300 mb-4">
+    <div class="p-4 md:p-6">
+        <div class="flex items-start justify-between mb-3 gap-4">
+            <div class="flex-grow min-w-0">
+                <a href="/stk/gx/16052.html" target="_blank" class="block group">
+                    <h3 class="text-base md:text-lg font-bold text-gray-800 group-hover:text-red-600 transition-colors leading-snug line-clamp-2">
+                        2025年公务员多省联考《申论》（广西B卷）真题试卷及答案【含解析】
+                    </h3>
+                </a>
+                <p class="mt-2 text-sm text-gray-500 line-clamp-2">2025年公务员多省联考《申论》（广西B卷）真题试卷及答案【含解析】
+材料一
+深藏武陵山脉腹地的S县，距本省及周边省的省会城市均在500公里以上，是名副其实的&ldquo;边城&rdquo;&mdash;&mdash;四面被崇山峻岭包围，既形成了地理上的疏离，更有地形上的隔绝。质朴、恬静的面纱覆盖的，却是贫穷与落后，逃离&ldquo;边城&rdquo;，成了不少S县人的人生愿景和目标&hellip;&hellip;
+当S县通道经济发展有限公司经理小姚还是个放牛娃时，S县还没有通铁路。那时人们要去本省省会，得先坐大巴车到邻省，再从邻省坐火车到省会，需要三天两夜。
+2008年，小姚考上省理工大学，终于走出&ldquo;边城&rdquo;。
+第一次走进省会，让他切实感受到都市繁华带来的震撼和愉悦。每次放假回到村里，大家都会围着小姚，要他讲一讲那个神奇的&ldquo;山外世界&rdquo;。
+如今，展现给人们的已经是一座通向世界的&ldquo;边城&rdquo;。
+崇山峻岭依然在，&ldquo;边城&rdquo;从此不再&ldquo;边&rdquo;。中欧班列&ldquo;武陵山号&rdquo;、西部陆海新通道跨境公路班车往来奔驰，集装箱货场年周转能力提升至10万标箱&hellip;&hellip;这座深山小城的触角早已穿越千山伸向全国，乃至全世界。
+通道带物流，物流带经贸，经贸带产业。S县坐拥武陵山区最大的平原，又毗邻三省，拥有发展物流枢纽的独特优势。2012年，铁路通到了S县。为了让&ldquo;边城&rdquo;不&ldquo;边&rdquo;，S县欲借助铁路运输助推物流产业发展。2013年，武陵现代物流园区落地。
+大学毕业后，小姚一直在广东从事销售行业，跑遍了沿海地区，每年春节回来，看到家乡的变化，渐渐明白了S县去&ldquo;边&rdquo;的魄力与眼界。2014年，他决定入职S县通道经济发展有限公司，协助政府推动武陵现代物流园区发展。家人对他回到&ldquo;边城&rdquo;很是不解，他说：&ldquo;以前出去，是为了寻梦；现在回来，也是为了寻梦，如果我们自己都不相信家乡，还有谁能改变家乡。&rdquo;他成为第一批助推S县去&ldquo;边&rdquo;的人。
+小姚所在公司团队一方面发展S县农村物流、农村电商，一方面想尽办法做强线下市场，以做强商贸促进物流发展。随着物流园区中副食品、钢材、五金机电、建材等批发市场相继开发完善，S县与外界的货物往来渐渐活跃。
+2018年，国内5家主要快递品牌公司先后进驻物流园区。
+2022年，物流园区已有3000余户专业批发市场商户入驻，S县茶叶、金银花、药品加工、纺织等产业迅速发展，地区生产总值快速增长，连续3年入选西部百强县。
+2023年，广州振华玩具公司的余总接到家乡的招商邀请，但担心S县物流成本高，有点儿犹豫，直到从小姚处得知S县已借助物流集散能力和产业支撑，与中欧物流有限公司、陆海新通道运营有限公司达成合作协议，遂决定在家乡创办分公司。
+2024年2月，&ldquo;武陵山号&rdquo;中欧班列满载着余总公司制造的1.4亿个玩具，远赴东欧。此后，东欧的订单纷至沓来。&ldquo;这里，将是我们扩大海外市场的新起点。&rdquo;余总说。
+跟随余总回来的，还有曾在广州振华玩具公司工作的10多名员工，他们的家乡大多在S县，小汪就是其中之一。她与丈夫在广州工作时相识、相恋，两个孩子8年前便回到S县上学。如今夫妻俩回到家乡，一家人终于团聚。
+五洞镇河坝村，是&ldquo;边城&rdquo;的边缘村，四面高山，遍地怪石，自然资源匮乏，仅地下有一片薄薄的煤层。&ldquo;这些煤层生得怪，最厚的地方也只有六七十公分。&rdquo;河坝村党支部冉书记说，上世纪七八十年代，村里有煤窑几十口，不到30年，瘠薄的煤层开采殆尽，&ldquo;逃离&rdquo;也就成了村民们的不二选择，常住人口只剩下200多人，村里早已没有了往日的热闹和生气。
+这种沉寂的状态持续了很多年，直至一块古鱼化石的发现。
+2019年，由中国科学院古脊椎动物与古人类研究所和省地质研究院组成的联合考察队，在河坝村一块石头上发现了一条状似鱼类的痕迹&mdash;&mdash;这是一条4.23亿年前的全颌盾皮类古鱼，即后来被命名的袖珍边城鱼。
+对于古生物学界而言，这是世界级的发现，填补了&ldquo;从鱼到人&rdquo;演化史上缺失的早期环节，将人类身体结构的起源追溯到4.36亿年前的志留纪时期，完善了从鱼到人演化的证据链条。
+刹那间，这个小山村汇集了全球的目光。驻村第一书记吕晓磊说，古鱼化石发现前，五洞镇的搜索量只有区区4万余条，而现在高达4亿条。
+河坝村出了名，村民们却不以为意。他们唯一想知道的是：这些震惊世界的大发现，能给村子和自己带来什么？
+考虑到村里的地质结构，省地研院专家团队感觉除了鱼化石外还应该有其他地质资源，便组织了一支专业队伍对村里的土壤和水资源进行了分析，测出水资源富锶，土壤富硒，这些检测结果，可以帮助提升当地农产品的价值。
+&ldquo;结合村里的富锶水、富硒土、千丘梯田等资源，我们将河坝村定位为集地质科考科普、研学旅行、民俗体验于一体的&lsquo;地质+自然教育&rsquo;类的地质文化村。&rdquo;省地研院高级工程师老杨说。
+2023年11月，河坝村获得了全国地质文化村授牌。
+打那以后，村民们实实在在感受到了村里的变化：乡村道路得到拓宽，农房里里外外焕然一新。与此同时，村里还建起了科普长廊、科普广场、陈列室等设施，里面反复播放着《鱼类的黎明》科普视频、《河坝化石鱼》主题科普MV，还摆放了许多鱼文化主题文具、装饰品等文创产品。不少河坝村外出寻梦的村民陆续回乡创业，年初，有老板投入8000万元在河坝村建设矿泉水厂，还有人准备投资发展民宿产业。
+&ldquo;边城&rdquo;，还是那座城，但却已不再&ldquo;边&rdquo;。</p>
+            </div>
+            <span class="px-2.5 py-1 bg-red-50 text-red-600 text-[10px] sm:text-xs rounded border border-red-100 whitespace-nowrap shrink-0 mt-1">
+                广西
+            </span>
+        </div>
+        
+        <div class="flex flex-wrap items-center justify-between mt-4 pt-4 border-t border-gray-50 gap-y-3">
+            <div class="flex flex-wrap items-center gap-3 sm:gap-5 text-xs sm:text-sm text-gray-500">
+                <span class="flex items-center whitespace-nowrap">
+                    <i class="fa-regular fa-eye mr-1.5 text-gray-400"></i>295
+                </span>
+            </div>
+            
+            <a href="/stk/gx/16052.html" target="_blank" class="px-4 py-1.5 h-8 md:h-9 bg-white border border-gray-200 text-gray-700 rounded hover:text-red-600 hover:border-red-200 transition-colors text-xs sm:text-sm flex items-center justify-center whitespace-nowrap shrink-0 shadow-sm">
+                立即查看
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white rounded-lg shadow-sm overflow-hidden border border-gray-200 hover:shadow-md transition-all duration-300 mb-4">
+    <div class="p-4 md:p-6">
+        <div class="flex items-start justify-between mb-3 gap-4">
+            <div class="flex-grow min-w-0">
+                <a href="/stk/ah/16051.html" target="_blank" class="block group">
+                    <h3 class="text-base md:text-lg font-bold text-gray-800 group-hover:text-red-600 transition-colors leading-snug line-clamp-2">
+                        2025年安徽省公务员多省联考《申论》真题试卷及答案【含解析】（2套）
+                    </h3>
+                </a>
+                <p class="mt-2 text-sm text-gray-500 line-clamp-2">　　2025年公务员多省联考《申论》(安徽A、普通选调卷)真题试卷及答案【含解析】
+　　2025年公务员多省联考《申论》(安徽C卷)真题试卷及答案【含解析】&nbsp;
+2025年安徽省公务员多省联考《申论》（安徽A、普通选调卷）真题试卷及答案【含解析】
+材料一
+每天早上7点，家住M市的倪女士都会乘坐城际列车，到同一都市圈的K市上班。&ldquo;40分钟就能到。&rdquo;倪女士说，&ldquo;每班列车间隔只有几分钟，非常方便。&rdquo;某知名高科技公司先后在KMN都市圈内的三个城市设立园区。&ldquo;我们开车走高速公路，从M市中心到这些园区不用一个小时。&rdquo;公司总裁杨总说。K、M、N三市建设都市圈内主要城市机场直联快联通道，打造国际航空客货运双枢纽；推进高铁项目，加快构建四通八达的高铁网&hellip;&hellip;改善&ldquo;微循环&rdquo;，促进都市圈同城化发展；贯通主动脉，融入国内国际双循环，KMN都市圈&ldquo;一小时通勤圈&rdquo;正在成型。
+近年来，KMN都市圈的市民惊喜地发现：公积金、医保和户籍等事项都能在城市政务服务数字平台和实体大厅&ldquo;跨域通办&rdquo;；都市圈内公立医疗机构全面实现就医&ldquo;一卡通&rdquo;；M市名校开始向K、N市延伸，三市义务教育学校师资开展交流轮岗试点&hellip;&hellip;随着都市圈一体化程度不断加深，缩短的是时空距离，扩大的是生活范围；减少的是政策阻碍，提升的是群众幸福感与获得感。&ldquo;省政府确定K、M、N三个城市共同建设都市圈，牵头组织三市成立了都市圈建设办公室，建立了政务服务和数据共享联席会议机制，形成了合作备忘录，协调推进一体化工作。&rdquo;KMN都市圈建设办公室吴主任介绍，都市圈建设有&ldquo;破&rdquo;有&ldquo;联&rdquo;，只有城市破除自身单一的圈子，彼此高度协同，才能使KMN都市圈真正成为民生幸福圈。
+位于N市开发区的一家电子电路股份有限公司的车间内，一套套自动化生产设备开足马力；车间外，一批批液晶面板、5G通讯等产品正等待交货。这家公司原来在M市，后来为了与N市其他电子材料企业形成产业配套，就搬迁到N市，有效推动了当地电子信息产业供应链优化升级。与此同时，N市电子信息产业还直接为M市的大型光电面板企业、汽车制造企业提供产品配套，有效补强了M市光电显示产业链条，实现KMN都市圈的圈内循环。
+&ldquo;我们签订了都市圈产业协同发展合作协议，并且每年举办市长联席会议，规划都市圈的产业发展。&rdquo;M市张市长说。根据合作协议，KMN都市圈聚焦光电子信息、生命健康、高端装备等产业，推动优势产业协同联动，提升中心城市M市的经济密度；促进M市一般制造业向周边的K、N市有序转移，逐步形成主链在M市、配套在都市圈的一体化产业发展格局。在KMN都市圈，双向互动、高能级再造渐成常态，产业链上&ldquo;你中有我、我中有你&rdquo;的格局有效激活了各城市资源禀赋优势。去年，KMN都市圈GDP同比增长6.3%，占全省GDP近60%，产业链韧性和竞争力有效提升。
+M市有众多高校和科研机构，科创资源丰富。&ldquo;都市圈的产业定位决定了我们必须紧紧抓住科学技术这个第一生产力。&rdquo;张市长说。怎样有效释放M市的科创势能，增强都市圈的内生动能？N市在M市成立离岸科创中心，N市企业纷纷签约入驻。&ldquo;成立离岸科创中心，有利于企业就近利用M市的人才和科创资源。&rdquo;N市一家工艺有限公司执行董事吴先生说，企业深入对接M市的广电创意产业园、省美术学院等资源，更好地在数字文化产业、文化科技融合、新材料开发与应用等领域发力。K市积极搭建科创平台，鼓励企业建立研发机构和博士后工作站，吸引科技人才，加快科技创新和成果转化。目前，K市与M市14所高校院所开展合作，在研科技合作重点项目达99个，创历史新高&hellip;&hellip;靠过去、引进来，科技同兴，产业同旺，都市圈也是科创圈。KMN都市圈以高校、科研院所和企业为基石组建科技力量矩阵，近年涌现出大批国内首款产品及国家急需的重大科技创新成果，有力带动了都市圈的蓬勃发展。</p>
+            </div>
+            <span class="px-2.5 py-1 bg-red-50 text-red-600 text-[10px] sm:text-xs rounded border border-red-100 whitespace-nowrap shrink-0 mt-1">
+                安徽
+            </span>
+        </div>
+        
+        <div class="flex flex-wrap items-center justify-between mt-4 pt-4 border-t border-gray-50 gap-y-3">
+            <div class="flex flex-wrap items-center gap-3 sm:gap-5 text-xs sm:text-sm text-gray-500">
+                <span class="flex items-center whitespace-nowrap">
+                    <i class="fa-regular fa-eye mr-1.5 text-gray-400"></i>380
+                </span>
+            </div>
+            
+            <a href="/stk/ah/16051.html" target="_blank" class="px-4 py-1.5 h-8 md:h-9 bg-white border border-gray-200 text-gray-700 rounded hover:text-red-600 hover:border-red-200 transition-colors text-xs sm:text-sm flex items-center justify-center whitespace-nowrap shrink-0 shadow-sm">
+                立即查看
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white rounded-lg shadow-sm overflow-hidden border border-gray-200 hover:shadow-md transition-all duration-300 mb-4">
+    <div class="p-4 md:p-6">
+        <div class="flex items-start justify-between mb-3 gap-4">
+            <div class="flex-grow min-w-0">
+                <a href="/stk/fj/16050.html" target="_blank" class="block group">
+                    <h3 class="text-base md:text-lg font-bold text-gray-800 group-hover:text-red-600 transition-colors leading-snug line-clamp-2">
+                        2025年福建省公务员多省联考《申论》真题试卷及答案【含解析】(2套)
+                    </h3>
+                </a>
+                <p class="mt-2 text-sm text-gray-500 line-clamp-2">　　2025年公务员多省联考《申论》(福建通用卷)真题试卷及答案【含解析】
+　　2025年公务员多省联考《申论》(福建省市卷)真题试卷及答案【含解析】
+2025年公务员多省联考《申论》（福建省市卷）真题试卷及答案【含解析】
+材料一
+清晨，A区居民小陈准备烧饭，打开水龙头，清冽的自来水哗哗流出。这股来自13公里外B县三合水库的清泉，为A区3个街道的16万人&ldquo;解了渴&rdquo;。两地同饮一库水，得益于A区和B县的同城合作。
+两地地域相连且同属C市，2018年，在市政府主导下，两地签署战略合作协议，全力推动同城化发展。截至目前共推进了80余项合作，&ldquo;1+1＞2&rdquo;的区域发展格局初步形成。
+&ldquo;A区和B县，一个是人口众多、商贸发达的市场大区，一个是人文和生态资源丰富的生态文明建设示范县，各具优势。&rdquo;C市政府办许主任说，&ldquo;协议签订仅半年，就实现了B县向A区每日输送3万吨饮用水的目标。&rdquo;
+同城合作带来的最大变化莫过于交通，这几年两地开通了城际公交，实现了高速公路免费互通。&ldquo;有了城际公交，我们去A区看病方便多了。&rdquo;B县村民齐大爷说。不仅如此，B县卫健局工作人员也表示：&ldquo;县中医院的骨科远近闻名，这两年，从A区到县里来看骨伤的患者也明显增多了。&rdquo;&ldquo;两地的互联互通还在进一步加速，未来将新建、提升改造3条道路。&rdquo;A区交通运输局秦局长介绍。
+早在2020年4月，两地组织部门就签署了人才协同发展战略合作框架协议，建立年轻干部互派挂职机制，以干部交流促进生产要素整合。现挂职A区文旅局副局长的B县青阳街道办马副主任在漫步A区文创街区时，突然冒出一个想法，&ldquo;青阳也有一条特色美食街，两地各有优势，何不强强联手？&rdquo;想到就干，他与同事合作，促成A区与B县召开文旅共建联席会议，积极推动两地开展&ldquo;美食文创街区&rdquo;旅游营销活动，协同打造县域消费目的地。&ldquo;要全方位整合资源，变单打独斗为抱团发展。&rdquo;马副主任干劲十足。
+&ldquo;这几年，A区高速发展对B县的辐射带动正在逐步增强，两地产业互补性、协调性还在加深。&rdquo;B县孙县长表示，&ldquo;2024年，我县制造业投资增长超过50%，增速位列全市第一。在A区新兴产业带动下，一批与其紧密关联的新能源项目相继落地我县，不仅完善了产业结构，也带动了装备制造、光伏光电、电子信息等新兴产业投资，为下一步发展注入了新动能。&rdquo;
+对此，长期跟踪C市县域经济发展的市委党校潘教授认为：&ldquo;除了市政府在推动两地同城化发展中发挥了统筹协调作用之外，两地产业、人口等其实也形成了一种双向流动，互利互惠。&rdquo;以消费为例，A区商贸业发达，对B县群众很有吸引力，经常有B县年轻人到A区逛街、消费。而B县的农家乐也很受A区居民欢迎，去年前往B县乡村游的A区游客较往年大为增长。
+同城化合作后，A区传统产业向B县转移，给B县带来的人才红利、用工需求等显而易见。走进B县黄龙工业园区，一栋栋现代化新厂房映入眼帘。近几年，该园区共落地企业218家，其中企业法人为A区籍的有86家。A区某面膜生产企业负责人表示，2020年她看准两地同城合作机遇，在B县投资建起了新工厂。在市场需求带动下，A区和B县之间已经形成了面膜上下游供应链企业紧密合作的生态圈，带动了当地上千人就业。A区发改局郭局长说：&ldquo;市场主导的资源配置优化带来的合作，往往后劲更足。&rdquo;
+&ldquo;以前一些A区企业到B县招零工，都是我们人社部门帮助对接。今年，市场化运作的A区&lsquo;找零工&rsquo;APP打入B县市场，将实时零工招聘信息推送到B县用户手中，目前已帮助1000余名B县籍务工人员在A区找到了打短工的机会。&rdquo;B县人社局工作人员说。家住B县城乡接合部的邹先生，忙时在家务农，闲时出门打工。他说，这几年A区的零工需求很多，打包的、配货的、装运的，有时一干就是十天半个月，增加了不少收入。
+近期，两地的物流公司正积极谋划在黄龙工业园区开展综合货运枢纽共建等项目。&ldquo;我们在黄龙工业园建有物流仓库。B县建仓成本低、发货效率高，在这里集货后，可通过A区中欧班列、水运发往全世界。&rdquo;A区某物流公司负责人说。
+B县某商业小区因地理位置优越、价格合适，项目一开盘就吸引了500余户A区市民前来投资置业。&ldquo;在A区赚钱，在B县生活。&rdquo;在A区做服装生意的小江选择将家安在B县，生活成本低、舒适度高，一家人在一起，幸福甜蜜。小江脸上的笑容，正是对两地同城深化合作的生动注解。</p>
+            </div>
+            <span class="px-2.5 py-1 bg-red-50 text-red-600 text-[10px] sm:text-xs rounded border border-red-100 whitespace-nowrap shrink-0 mt-1">
+                福建
+            </span>
+        </div>
+        
+        <div class="flex flex-wrap items-center justify-between mt-4 pt-4 border-t border-gray-50 gap-y-3">
+            <div class="flex flex-wrap items-center gap-3 sm:gap-5 text-xs sm:text-sm text-gray-500">
+                <span class="flex items-center whitespace-nowrap">
+                    <i class="fa-regular fa-eye mr-1.5 text-gray-400"></i>341
+                </span>
+            </div>
+            
+            <a href="/stk/fj/16050.html" target="_blank" class="px-4 py-1.5 h-8 md:h-9 bg-white border border-gray-200 text-gray-700 rounded hover:text-red-600 hover:border-red-200 transition-colors text-xs sm:text-sm flex items-center justify-center whitespace-nowrap shrink-0 shadow-sm">
+                立即查看
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white rounded-lg shadow-sm overflow-hidden border border-gray-200 hover:shadow-md transition-all duration-300 mb-4">
+    <div class="p-4 md:p-6">
+        <div class="flex items-start justify-between mb-3 gap-4">
+            <div class="flex-grow min-w-0">
+                <a href="/stk/gd/16049.html" target="_blank" class="block group">
+                    <h3 class="text-base md:text-lg font-bold text-gray-800 group-hover:text-red-600 transition-colors leading-snug line-clamp-2">
+                        2025年广东省公考《申论》真题试卷及答案【含解析】（4套）
+                    </h3>
+                </a>
+                <p class="mt-2 text-sm text-gray-500 line-clamp-2">　　2025年广东省公考《申论》真题试卷及答案【含解析】（4套）&nbsp;2025年广东省公考《申论》(省市)真题试卷及答案【含解析】
+　　2025年广东省公考《申论》(县镇)真题试卷及答案【含解析】
+　　2025年广东省公考《申论》(公安)真题试卷及答案【含解析】
+　　2025年广东省公考《申论》(行政执法)真题试卷及答案【含解析】&nbsp;
+2025年广东省公考《申论》（省市）真题试卷及答案【含解析】
+材料一
+创新是第一动力。创新才能把握时代、引领时代。习近平总书记指出：&ldquo;必须继续做好创新这篇大文章，推动新质生产力加快发展。&rdquo;（摘自习近平总书记在二十届中央政治局第十一次集体学习时的讲话）
+2023年9月，习近平总书记在黑龙江视察时，首次提出&ldquo;新质生产力&rdquo;，强调&ldquo;要整合科技创新资源，引领发展战略性新兴产业和未来产业，加快形成新质生产力&rdquo;。
+2024年1月，习近平总书记系统阐释新质生产力的概念和内涵：&ldquo;新质生产力是创新起主导作用，摆脱传统经济增长方式、生产力发展路径，具有高科技、高效能、高质量特征，符合新发展理念的先进生产力质态&rdquo;，&ldquo;新质生产力的显著特点是创新，既包括技术和业态模式层面的创新，也包括管理和制度层面的创新&rdquo;。
+2024年4月，习近平总书记在重庆视察时强调：&ldquo;加强重大科技攻关，强化科技创新和产业创新深度融合，积极培育新业态新模式新动能，因地制宜发展新质生产力。&rdquo;
+2024年7月，党的二十届三中全会召开，习近平总书记在会上强调：&ldquo;注重构建支持全面创新体制机制&rdquo;，&ldquo;促进各类先进生产要素向发展新质生产力集聚&rdquo;。
+2024年12月31日，习近平总书记在新年贺词中指出：&ldquo;我们因地制宜培育新质生产力，新产业新业态新模式竞相涌现，新能源汽车年产量首次突破1000万辆，集成电路、人工智能、量子通信等领域取得新成果。&rdquo;
+习近平总书记关于新质生产力的一系列重要论述，为我国经济社会创新发展指明了新方向、提出了新要求，各地迅速掀起发展新质生产力的热潮。
+2023年4月，习近平总书记视察广东时指出，&ldquo;广东是改革开放的排头兵、先行地、实验区，在中国式现代化建设的大局中地位重要、作用突出&rdquo;，寄望广东&ldquo;在推进中国式现代化建设中走在前列&rdquo;。作为领跑全国的经济大省、制造业大省，广东的新质生产力故事备受瞩目。
+2023年以来，广东已连续三年在新春首个工作日召开全省高质量发展大会。中共广东省委书记黄坤明强调，推进产业科技创新、发展新质生产力是广东的战略之举、长远之策，也必将是一场艰苦的竞速赛、耐力赛、接力赛。广东要以新的生产力理论为指导，坚持实体经济为本、制造业当家，推动产业科技互促双强，练好高质量发展的&ldquo;看家本领&rdquo;，挺起现代化建设的&ldquo;产业脊梁&rdquo;。
+岭南春来早，人勤地生宝。抓住创新这个&ldquo;牛鼻子&rdquo;，因地制宜发展新质生产力，广东高质量发展之路走得更有奔头、更有劲头，一幅百业兴旺、春色满园的美好画卷&ldquo;粤&rdquo;然纸上。</p>
+            </div>
+            <span class="px-2.5 py-1 bg-red-50 text-red-600 text-[10px] sm:text-xs rounded border border-red-100 whitespace-nowrap shrink-0 mt-1">
+                广东
+            </span>
+        </div>
+        
+        <div class="flex flex-wrap items-center justify-between mt-4 pt-4 border-t border-gray-50 gap-y-3">
+            <div class="flex flex-wrap items-center gap-3 sm:gap-5 text-xs sm:text-sm text-gray-500">
+                <span class="flex items-center whitespace-nowrap">
+                    <i class="fa-regular fa-eye mr-1.5 text-gray-400"></i>292
+                </span>
+            </div>
+            
+            <a href="/stk/gd/16049.html" target="_blank" class="px-4 py-1.5 h-8 md:h-9 bg-white border border-gray-200 text-gray-700 rounded hover:text-red-600 hover:border-red-200 transition-colors text-xs sm:text-sm flex items-center justify-center whitespace-nowrap shrink-0 shadow-sm">
+                立即查看
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white rounded-lg shadow-sm overflow-hidden border border-gray-200 hover:shadow-md transition-all duration-300 mb-4">
+    <div class="p-4 md:p-6">
+        <div class="flex items-start justify-between mb-3 gap-4">
+            <div class="flex-grow min-w-0">
+                <a href="/stk/js/16048.html" target="_blank" class="block group">
+                    <h3 class="text-base md:text-lg font-bold text-gray-800 group-hover:text-red-600 transition-colors leading-snug line-clamp-2">
+                        2025年江苏名校优生选调素质测试真题试卷及答案【含解析】
+                    </h3>
+                </a>
+                <p class="mt-2 text-sm text-gray-500 line-clamp-2">2025年江苏名校优生选调素质测试真题试卷及答案【含解析】
+&nbsp;
+1.2024年7月15日至18日，中国共产党第二十届中央委员会第三次全体会议在北京隆重召开，此次全会在新时代新征程的关键节点上召开，意义重大而深远。关于党的二十届三中全会相关内容，以下表述错误的是（ ）。
+A、坚持党中央对进一步全面深化改革的集中统一领导
+B、坚持党中央集中统一领导是最高政治原则
+C、进一步全面深化改革中，&ldquo;中国独善其身&rdquo;是重要原则之一
+D、党的领导是进一步全面深化改革、推进中国式现代化的根本保证
+【答案】C
+【解析】本题考查理论与政策。
+A、B两项正确，C项错误，党的二十届三中全会通过的《中共中央关于进一步全面深化改革 推进中国式现代化的决定》在&ldquo;一、进一步全面深化改革、推进中国式现代化的重大意义和总体要求&rdquo;中指出：&ldquo;（4）进一步全面深化改革的原则。总结和运用改革开放以来特别是新时代全面深化改革的宝贵经验，贯彻以下原则：坚持党的全面领导，坚定维护党中央权威和集中统一领导，发挥党总揽全局、协调各方的领导核心作用，把党的领导贯穿改革各方面全过程，确保改革始终沿着正确政治方向前进；坚持以人民为中心&middot;&middot;&middot;&middot;&middot;&middot;坚持守正创新&middot;&middot;&middot;&middot;&middot;&middot;坚持以制度建设为主线&middot;&middot;&middot;&middot;&middot;&middot;坚持全面依法治国&middot;&middot;&middot;&middot;&middot;&middot;坚持系统观念&middot;&middot;&middot;&middot;&middot;&middot;&rdquo;&ldquo;（57）坚持党中央对进一步全面深化改革的集中统一领导&rdquo;。故A项表述正确。在&ldquo;进一步全面深化改革的原则&rdquo;中，放在首位的是&ldquo;坚持党的全面领导&rdquo;，故B项&ldquo;坚持党中央集中统一领导是最高政治原则&rdquo;表述正确。在&ldquo;进一步全面深化改革的原则&rdquo;中并没有提到&ldquo;中国独善其身&rdquo;是重要原则之一，且中国一直坚持对外开放，积极与世界各国合作交流，共同推动全球发展，&ldquo;中国独善其身&rdquo;的说法不符合中国的发展理念和外交政策，故C项表述错误。D项正确，党的二十届三中全会通过的《中共中央关于进一步全面深化改革 推进中国式现代化的决定》在&ldquo;十五、提高党对进一步全面深化改革、推进中国式现代化的领导水平&rdquo;中指出：&ldquo;党的领导是进一步全面深化改革、推进中国式现代化的根本保证。必须深刻领悟&lsquo;两个确立&rsquo;的决定性意义，增强&lsquo;四个意识&rsquo;、坚定&lsquo;四个自信&rsquo;、做到&lsquo;两个维护&rsquo;，保持以党的自我革命引领社会革命的高度自觉&middot;&middot;&middot;&middot;&middot;&middot;&rdquo;故选C。
+2.党的二十届三中全会是一次具有里程碑意义的重要会议。它立足当下，着眼未来，为我们指明了前进的方向。关于党的二十届三中全会，以下表述错误的是（ ）。
+A、全会强调到2029年中华人民共和国成立80周年时，完成相关决定提出的改革任务
+B、进一步全面深化改革的总目标是到2035年实现经济高质量发展，建成高水平经济体制
+C、&ldquo;七个聚焦&rdquo;囊括了推进中国式现代化的战略重点，是进一步全面深化改革的着力点
+D、进一步全面深化改革要坚持党中央的集中统一领导，坚持党中央集中统一领导是最高政治原则
+【答案】B
+【解析】本题考查理论与政策。A项正确，党的二十届三中全会通过的《中共中央关于进一步全面深化改革 推进中国式现代化的决定》在&ldquo;一、进一步全面深化改革、推进中国式现代化的重大意义和总体要求&rdquo;中指出：&ldquo;（3）进一步全面深化改革的总目标。继续完善和发展中国特色社会主义制度，推进国家治理体系和治理能力现代化&middot;&middot;&middot;&middot;&middot;&middot;到二〇二九年中华人民共和国成立八十周年时，完成本决定提出的改革任务。&rdquo;B项错误，党的二十届三中全会通过的《中共中央关于进一步全面深化改革 推进中国式现代化的决定》在&ldquo;一、进一步全面深化改革、推进中国式现代化的重大意义和总体要求&rdquo;中指出：&ldquo;（3）进一步全面深化改革的总目标&middot;&middot;&middot;&middot;&middot;&middot;到二〇三五年，全面建成高水平社会主义市场经济体制，中国特色社会主义制度更加完善，基本实现国家治理体系和治理能力现代化，基本实现社会主义现代化，为到本世纪中叶全面建成社会主义现代化强国奠定坚实基础。&rdquo;故&ldquo;到2035年实现经济高质量发展，建成高水平经济体制&rdquo;表述错误。C项正确，党的二十届三中全会通过的《中共中央关于进一步全面深化改革 推进中国式现代化的决定》在&ldquo;一、进一步全面深化改革、推进中国式现代化的重大意义和总体要求&rdquo;中指出：&ldquo;聚焦构建高水平社会主义市场经济体制&middot;&middot;&middot;&middot;&middot;&middot;聚焦发展全过程人民民主&middot;&middot;&middot;&middot;&middot;&middot;聚焦建设社会主义文化强国&middot;&middot;&middot;&middot;&middot;&middot;聚焦提高人民生活品质&middot;&middot;&middot;&middot;&middot;&middot;聚焦建设美丽中国&middot;&middot;&middot;&middot;&middot;&middot;聚焦建设更高水平平安中国&middot;&middot;&middot;&middot;&middot;&middot;聚焦提高党的领导水平和长期执政能力&middot;&middot;&middot;&middot;&middot;&middot;&rdquo;这&ldquo;七个聚焦&rdquo;囊括了推进中国式现代化的战略重点，是进一步全面深化改革的着力点。D项正确，党的二十届三中全会通过的《中共中央关于进一步全面深化改革 推进中国式现代化的决定》在&ldquo;十五、提高党对进一步全面深化改革、推进中国式现代化的领导水平&rdquo;中指出：&ldquo;党的领导是进一步全面深化改革、推进中国式现代化的根本保证&middot;&middot;&middot;&middot;&middot;&middot;（57）坚持党中央对进一步全面深化改革的集中统一领导。党中央领导改革的总体设计、统筹协调、整体推进。&rdquo;故选B。
+3.关于金砖国家，以下有四句话：
+①首次提出&ldquo;金砖+&rdquo;，面向全球南方国家
+②新开发银行是习近平主席亲自关心和推动的金砖合作旗舰项目
+③&ldquo;金砖+&rdquo;倡议旨在加强金砖国家与其他发展中国家的合作
+④新开发银行在促进金砖国家及其他发展中国家的基础设施建设和可持续发展方面发挥着重要作用
+问正确的有几项？
+A、1
+B、2
+C、3
+D、4
+【答案】D
+【解析】本题考查经济常识。
+①③正确，2017年9月4日，金砖国家领导人第九次会晤在厦门国际会议中心举行，习近平主席在大范围会议上发表了题为《深化金砖伙伴关系 开辟更加光明未来》的重要讲话，开创性地提出&ldquo;金砖+&rdquo;合作模式，首次邀请一些新兴市场国家和发展中国家代表出席对话会，共商国际发展合作和南南合作大计。多年来，&ldquo;金砖+&rdquo;合作模式不断深化拓展，成为新兴市场国家和发展中国家开展南南合作、实现联合自强的典范。&ldquo;金砖+&rdquo;机制通过金砖国家同其他发展中大国和发展中国家组织进行对话，建立更广泛的伙伴关系，扩大金砖的&ldquo;朋友圈&rdquo;，把金砖合作打造成为当今世界最有影响力的南南合作平台，旨在加强金砖国家与其他发展中国家的合作。
+②④正确，2014年7月，金砖国家领导人第六次会晤期间，中国和巴西、俄罗斯、印度、南非五国领导人在巴西福塔莱萨见证签署《成立新开发银行的协议》。在习近平主席亲自关心和推动下，新开发银行2015年7月在上海正式开业。新开发银行是首个由新兴市场国家和发展中国家创立并主导的多边开发机构，自2015年正式开业以来，新开发银行已批准120个项目，贷款总额约400亿美元，对促进金砖国家和全球南方国家在清洁能源开发、基础设施建设等方面发展具有重要意义。
+①②③④正确，共4项。故选D。</p>
+            </div>
+            <span class="px-2.5 py-1 bg-red-50 text-red-600 text-[10px] sm:text-xs rounded border border-red-100 whitespace-nowrap shrink-0 mt-1">
+                江苏
+            </span>
+        </div>
+        
+        <div class="flex flex-wrap items-center justify-between mt-4 pt-4 border-t border-gray-50 gap-y-3">
+            <div class="flex flex-wrap items-center gap-3 sm:gap-5 text-xs sm:text-sm text-gray-500">
+                <span class="flex items-center whitespace-nowrap">
+                    <i class="fa-regular fa-eye mr-1.5 text-gray-400"></i>364
+                </span>
+            </div>
+            
+            <a href="/stk/js/16048.html" target="_blank" class="px-4 py-1.5 h-8 md:h-9 bg-white border border-gray-200 text-gray-700 rounded hover:text-red-600 hover:border-red-200 transition-colors text-xs sm:text-sm flex items-center justify-center whitespace-nowrap shrink-0 shadow-sm">
+                立即查看
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white rounded-lg shadow-sm overflow-hidden border border-gray-200 hover:shadow-md transition-all duration-300 mb-4">
+    <div class="p-4 md:p-6">
+        <div class="flex items-start justify-between mb-3 gap-4">
+            <div class="flex-grow min-w-0">
+                <a href="/stk/gd/16047.html" target="_blank" class="block group">
+                    <h3 class="text-base md:text-lg font-bold text-gray-800 group-hover:text-red-600 transition-colors leading-snug line-clamp-2">
+                        2025年深圳市考公务员录用考试《行测》真题试卷及答案【含解析】
+                    </h3>
+                </a>
+                <p class="mt-2 text-sm text-gray-500 line-clamp-2">2025年深圳市考公务员录用考试《行测》真题试卷及答案【含解析】
+&nbsp;
+1.习近平总书记强调，现在，全党全国各族人民正满怀信心全面建设社会主义现代化国家、全面推进中华民族伟大复兴，一代代中国共产党人为之奋斗的美好理想正在一步步实现，以下关于全面建设社会主义现代化国家的说法，不正确的是（ ）。
+A、党的二十大描绘了全面建设社会主义现代化国家的宏伟蓝图
+B、全面建设社会主义现代化国家，关键在党
+C、全面建设社会主义现代化国家，一个民族也不能少
+D、全面建设社会主义现代化国家，最艰巨最繁重的任务在经济大省
+【答案】D
+【解析】本题考查理论与政策。A项正确，2022年10月16日上午10时，中国共产党第二十次全国代表大会在北京人民大会堂开幕。党的二十大擘画了以中国式现代化推进中华民族伟大复兴的宏伟蓝图，发出了为全面建设社会主义现代化国家、全面推进中华民族伟大复兴而团结奋斗的伟大号召。B项正确，党的二十大报告指出：&ldquo;全面建设社会主义现代化国家、全面推进中华民族伟大复兴，关键在党。&rdquo;C项正确，2021年6月7日至9日，习近平总书记在青海考察时指出，全面建设社会主义现代化国家，一个民族也不能少。D项错误，党的二十大报告指出：&ldquo;全面建设社会主义现代化国家，最艰巨最繁重的任务仍然在农村。&rdquo;这既是对新时代&ldquo;三农&rdquo;形势的清醒认识，也是告诫全党，不管工业化、城镇化进展到哪一步，&ldquo;三农&rdquo;的基础地位都不会改变。故选D。
+2.下列思想不属于马克思主义哲学观点的是（ ）。
+A、如果偶然性不起任何作用的话，世界历史就会带有非常神秘的性质
+B、离开革命实践的理论是空洞的理论，而不以革命理论为指南的实践是盲目的实践
+C、实践高于（理论的）认识，因为它不仅具有普遍性的品格，而且还具有直接现实性的品格
+D、一个时代的最后一种哲学是哲学发展的成果，是精神的自我意识可以提供的最高形态的真理
+【答案】D
+【解析】本题考查马克思主义。A项正确，这句话是恩格斯的观点，体现了马克思主义哲学中必然性与偶然性的辩证统一关系：必然性通过偶然性表现并支配其发展方向，偶然性是必然性的补充，二者共同推动历史进程，否定偶然性会陷入机械决定论或宿命论的神秘误区，唯有承认二者的辩证关系，才能科学揭示历史的客观规律。B项正确，这句话体现了马克思主义哲学中实践与理论的辩证统一关系：理论源于革命实践，脱离实践的理论会沦为空洞抽象；同时，实践必须以科学理论为指导，缺乏理论指引的实践会因盲目性偏离正确方向。二者相互依存、相辅相成，既批判了忽视实践的&ldquo;教条主义&rdquo;，也反对排斥理论的&ldquo;经验主义&rdquo;，凸显了&ldquo;实践是认识的基础，认识对实践具有反作用&rdquo;的马克思主义认识论观点。C项正确，马克思主义哲学认为实践高于理论认识，因其兼具普遍性的品格与直接现实性的品格：普遍性指实践能提炼事物共性、揭示规律，这与理论的普遍性相通；而直接现实性是实践独有的本质特征，它能将理论中&ldquo;观念的存在&rdquo;转化为&ldquo;现实的存在&rdquo;，这种&ldquo;从思想到现实&rdquo;的直接转化能力是理论无法实现的，故实践是认识的基础、目的及检验真理的唯一标准，其决定性作用源于直接现实性对理论局限性的超越。D项错误，这句话不属于马克思主义哲学观点，其核心问题在于宣扬&ldquo;绝对真理&rdquo;，违背了马克思主义的辩证真理观。马克思主义认为，真理是具体的、历史的，具有相对性，任何真理都受限于一定时代的实践水平和认识条件，会随实践发展而不断深化，不存在&ldquo;最高形态的真理&rdquo;。该观点将某一时代的哲学视为真理发展的终极形态，实质是形而上学的&ldquo;绝对真理观&rdquo;，与马克思主义强调真理开放性和发展性的立场根本对立。故选D。
+3.习近平总书记指出：&ldquo;要把巡视利剑磨得更光更亮，勇于亮剑，始终做到利剑高悬、震慑常在。&rdquo;2024年2月，中共中央印发新修订的《中国共产党巡视工作条例》，更加突出政治性、实践性、指导性。根据该条例，下列关于巡视组的说法错误的是（ ）。
+A、巡视组应当履行执纪审查的职责
+B、巡视组应当按照民主集中制原则研究讨论决定重大事项
+C、巡视组可通过听取汇报、个别谈话、下沉调研等方式了解情况
+D、巡视组不干预被巡视党组织的正常工作
+【答案】A
+【解析】本题考查理论与政策。A项错误，D项正确，根据《中国共产党巡视工作条例》第二十四条规定：&ldquo;巡视组应当严格执行请示报告制度，对巡视工作中的重要情况和重大问题及时向巡视工作领导小组请示报告。巡视组依靠被巡视党组织开展工作，不干预被巡视党组织的正常工作，不履行执纪审查的职责。&rdquo;B项正确，根据《中国共产党巡视工作条例》第十二条规定：&ldquo;开展巡视工作的党组织设立巡视组&middot;&middot;&middot;&middot;&middot;&middot;巡视组应当按照民主集中制原则研究讨论决定重大事项。组长全面负责本组工作，副组长协助组长开展工作。&rdquo;C项正确，根据《中国共产党巡视工作条例》第二十三条规定：&ldquo;巡视组采取下列方式了解情况：（一）听取被巡视党组织的工作汇报和有关机关、部门的专题汇报；（二）与被巡视党组织领导班子成员和其他干部群众进行个别谈话；（三）受理反映被巡视党组织领导班子及其成员和下一级党组织领导班子主要负责人问题的来信、来电、来访等；（四）抽查核实领导干部报告个人有关事项的情况；（五）向有关知情人询问情况；（六）调阅、复制有关文件、档案、会议记录等资料；（七）召开座谈会；（八）列席有关会议；（九）进行民主测评、问卷调查；（十）下沉调研了解情况；（十一）开展专项检查；（十二）提请有关单位予以协助；（十三）开展巡视工作的党组织批准的其他方式。&rdquo;故选A。</p>
+            </div>
+            <span class="px-2.5 py-1 bg-red-50 text-red-600 text-[10px] sm:text-xs rounded border border-red-100 whitespace-nowrap shrink-0 mt-1">
+                广东
+            </span>
+        </div>
+        
+        <div class="flex flex-wrap items-center justify-between mt-4 pt-4 border-t border-gray-50 gap-y-3">
+            <div class="flex flex-wrap items-center gap-3 sm:gap-5 text-xs sm:text-sm text-gray-500">
+                <span class="flex items-center whitespace-nowrap">
+                    <i class="fa-regular fa-eye mr-1.5 text-gray-400"></i>492
+                </span>
+            </div>
+            
+            <a href="/stk/gd/16047.html" target="_blank" class="px-4 py-1.5 h-8 md:h-9 bg-white border border-gray-200 text-gray-700 rounded hover:text-red-600 hover:border-red-200 transition-colors text-xs sm:text-sm flex items-center justify-center whitespace-nowrap shrink-0 shadow-sm">
+                立即查看
+            </a>
+        </div>
+    </div>
+</div>
+
+                            
+                            <div class="mt-8 flex flex-wrap justify-center items-center gap-1 md:gap-2 text-sm md:text-base
+                                [&>a]:inline-flex [&>a]:items-center [&>a]:justify-center [&>a]:px-3 [&>a]:md:px-4 [&>a]:py-1.5 [&>a]:md:py-2 [&>a]:bg-white [&>a]:text-gray-600 [&>a]:border [&>a]:border-gray-200 [&>a]:rounded-md hover:[&>a]:bg-red-50 hover:[&>a]:text-red-600 hover:[&>a]:border-red-200 [&>a]:transition-colors
+                                [&>b]:inline-flex [&>b]:items-center [&>b]:justify-center [&>b]:px-3 [&>b]:md:px-4 [&>b]:py-1.5 [&>b]:md:py-2 [&>b]:bg-red-600 [&>b]:text-white [&>b]:font-bold [&>b]:rounded-md [&>b]:shadow-sm
+                                [&>span]:inline-flex [&>span]:items-center [&>span]:justify-center [&>span]:px-2 [&>span]:py-1.5 [&>span]:text-gray-400">
+                                <div class="flex justify-center items-center py-6 w-full px-4"><nav class="inline-flex rounded-md shadow-sm" aria-label="Pagination"><a href="index.php?searchid=8304&page=0" class="px-3 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors -ml-px first:ml-0 first:rounded-l-md">首页</a><a href="index.php?searchid=8304&page=5" class="px-3 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors -ml-px"><i class="fa-solid fa-chevron-left text-xs"></i></a><span class="px-3 py-2 border border-gray-300 bg-white text-gray-500 text-sm font-medium -ml-px">...</span><a href="index.php?searchid=8304&page=4" class="px-3 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors -ml-px">5</a><a href="index.php?searchid=8304&page=5" class="px-3 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors -ml-px">6</a><b class="px-3 py-2 border border-gray-300 bg-red-50 text-red-600 font-semibold text-sm transition-colors z-10 relative -ml-px">7</b><a href="index.php?searchid=8304&page=7" class="px-3 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors -ml-px">8</a><a href="index.php?searchid=8304&page=8" class="px-3 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors -ml-px">9</a><span class="px-3 py-2 border border-gray-300 bg-white text-gray-500 text-sm font-medium -ml-px">...</span><a href="index.php?searchid=8304&page=7" class="px-3 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors -ml-px"><i class="fa-solid fa-chevron-right text-xs"></i></a><a href="index.php?searchid=8304&page=15" class="px-3 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors -ml-px last:rounded-r-md">尾页</a></nav></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 右侧：在线考试 -->
+                    <div class="w-full lg:w-1/2 space-y-6">
+                        <div class="bg-gray-50 rounded-t-lg border-b-2 border-blue-500 px-4 py-3 flex items-center justify-between">
+                            <h2 class="text-base sm:text-lg font-bold text-gray-800 flex items-center">
+                                <i class="fa-solid fa-pen-to-square mr-2 text-blue-500"></i>在线试卷
+                            </h2>
+                        </div>
+                        
+                        <div id="exam-search-results" class="space-y-4 md:space-y-5">
+                            <div class="py-10 text-center text-gray-400">
+                                <i class="fa-solid fa-spinner fa-spin text-2xl mb-3 block"></i>
+                                正在搜索在线考试库...
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white border-t border-gray-200">
+        <div class="container mx-auto px-4 py-6 md:py-10">
+            <div class="hidden md:grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1">
+                    <a href="/" title="考考公务员主页" class="flex items-center space-x-2 mb-4 hover:opacity-80 transition-opacity w-max">
+                        <i class="fa-solid fa-book-open w-6 h-6 text-red-600"></i>
+                        <span class="text-lg font-bold text-red-600">考考公务员</span>
+                    </a>
+                    <p class="text-gray-600 mb-4 text-sm sm:text-base">公务员考试一站式备考平台，提供最新资讯、优质课程和丰富学习资料。</p>
+                    <div class="flex space-x-4">
+        
+    <a href="/a/winxin.html" title="微信关注" style="color: #07C160 !important;" class="hover:opacity-80 transition-opacity">
+        <span class="fa-brands fa-weixin text-xl"></span>
+    </a>
+    
+    <a href="/a/weibo.html" title="官方微博" style="color: #E6162D !important;" class="hover:opacity-80 transition-opacity">
+        <span class="fa-brands fa-weibo text-xl"></span>
+    </a>
+    
+    <a href="/a/qq.html" title="QQ交流" style="color: #12B7F5 !important;" class="hover:opacity-80 transition-opacity">
+        <span class="fa-brands fa-qq text-xl"></span>
+    </a>
+                    </div>
+                </div>
+                
+                <div class="col-span-1 md:col-span-3 grid grid-cols-2 md:grid-cols-3 gap-6">
+                    <div>
+                        <h3 class="text-base md:text-lg font-bold mb-3 md:mb-4 text-gray-800">学习资源</h3>
+                        <ul class="space-y-2 text-sm sm:text-base">
+                            <li><a href="/gwykszthz.html" title="公考题库" class="text-gray-600 hover:text-red-600 transition-colors">公考题库</a></li>
+                            <li><a href="/xc/" title="行测考点" class="text-gray-600 hover:text-red-600 transition-colors">行测考点</a></li>
+                            <li><a href="/sl/" title="申论范文" class="text-gray-600 hover:text-red-600 transition-colors">申论范文</a></li>
+                            <li><a href="/ms/" title="面试真题" class="text-gray-600 hover:text-red-600 transition-colors">面试真题</a></li>
+                            <li><a href="/zh/" title="综合知识" class="text-gray-600 hover:text-red-600 transition-colors">综合知识</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-base md:text-lg font-bold mb-3 md:mb-4 text-gray-800">考公神器</h3>
+                        <ul class="space-y-2 text-sm sm:text-base">
+                            <li><a href="/tool/sz.php" title="每日时政" class="text-gray-600 hover:text-red-600 transition-colors">每日时政</a></li>
+                            <li><a href="/tool/ms.php" title="面试模拟" class="text-gray-600 hover:text-red-600 transition-colors">面试模拟</a></li>
+                            <li><a href="/tool/sl.php" title="申论金句" class="text-gray-600 hover:text-red-600 transition-colors">申论金句</a></li>
+                            <li><a href="/tool/cx.php" title="职位匹配" class="text-gray-600 hover:text-red-600 transition-colors">职位匹配</a></li>
+                            <li><a href="/tool/zp.php" title="照片处理" class="text-gray-600 hover:text-red-600 transition-colors">照片处理</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="col-span-2 md:col-span-1">
+                        <h3 class="text-base md:text-lg font-bold mb-3 md:mb-4 text-gray-800">帮助中心</h3>
+                        <ul class="space-y-2 text-sm sm:text-base">
+                            <li><a href="/a/aboutus.html" title="关于我们" class="text-gray-600 hover:text-red-600 transition-colors">关于我们</a></li>
+                            <li><a href="/a/disclaimer.html" title="免责声明" class="text-gray-600 hover:text-red-600 transition-colors">免责声明</a></li>
+                            <li><a href="/a/buy.html" title="支付方式" class="text-gray-600 hover:text-red-600 transition-colors">支付方式</a></li>
+                            <li><a href="/a/pay.html" title="充值说明" class="text-gray-600 hover:text-red-600 transition-colors">充值说明</a></li>
+                            <li><a href="/a/studentcases.html" title="学员案例" class="text-gray-600 hover:text-red-600 transition-colors">学员案例</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="md:mt-8 md:pt-4 md:border-t border-gray-300 flex justify-between items-center flex-col md:flex-row pb-[env(safe-area-inset-bottom)] md:pb-0">
+                <div class="text-gray-500 text-sm sm:text-base mb-3 md:mb-0">&copy; <span id="current-year"></span> 考考公务员 版权所有</div>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-2 text-green-600 text-sm sm:text-base w-full md:w-auto">
+                    <div class="flex items-center justify-center">
+                        <i class="fa-solid fa-shield-alt mr-1"></i>
+                        <span class="font-medium">SSL 安全连接</span>
+                    </div>
+                    <span class="hidden sm:inline-block mx-1 text-gray-300">|</span>
+                    <div class="flex items-center justify-center mt-1 sm:mt-0">
+                        <span class="text-red-600 whitespace-nowrap" id="uptime-display">
+                            已稳健运行: 0天 0时 0分 0秒
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-50 flex justify-around items-center pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-[0_-2px_10px_rgba(0,0,0,0.05)]">
+        <a href="/" class="flex flex-col items-center text-gray-600 hover:text-red-600 p-1 w-1/5 transition-colors">
+            <i class="fa-solid fa-house text-[22px] mb-1"></i>
+            <span class="text-[10px] font-medium">首页</span>
+        </a>
+        <a href="/search" class="flex flex-col items-center text-gray-600 hover:text-red-600 p-1 w-1/5 transition-colors">
+            <i class="fa-solid fa-magnifying-glass text-[22px] mb-1"></i>
+            <span class="text-[10px]">搜索</span>
+        </a>
+        <a href="/e/extend/exam/" class="flex flex-col items-center text-gray-600 hover:text-red-600 p-1 w-1/5 transition-colors">
+            <div class="relative">
+                <i class="fa-regular fa-file-lines text-[22px] mb-1"></i>
+                <span class="absolute -top-0.5 -right-1.5 w-2 h-2 bg-red-500 rounded-full border border-white"></span>
+            </div>
+            <span class="text-[10px]">考试</span>
+        </a>
+        <a href="/e/payapi/" class="flex flex-col items-center text-gray-600 hover:text-red-600 p-1 w-1/5 transition-colors">
+            <i class="fa-regular fa-credit-card text-[22px] mb-1"></i>
+            <span class="text-[10px]">充值</span>
+        </a>
+        <a href="/e/member/cp/" class="flex flex-col items-center text-gray-600 hover:text-red-600 p-1 w-1/5 transition-colors">
+            <i class="fa-regular fa-user text-[22px] mb-1"></i>
+            <span class="text-[10px]">我的</span>
+        </a>
+    </nav>
+<script src="/skin/js/main.js"></script>
+<!-- ========================================== -->
+<!-- 动态销售记录 Toast 弹窗模块 开始           -->
+<!-- ========================================== -->
+
+<!-- 弹窗容器 (使用 Tailwind CSS 工具类) -->
+<div id="sales-toast-container" class="fixed z-[99999] bg-white border-l-4 border-[#e60012] shadow-[0_10px_30px_rgba(0,0,0,0.1)] rounded-lg px-5 py-4 w-[90%] md:w-[320px] left-1/2 -translate-x-1/2 md:left-auto md:translate-x-0 md:-right-[350px] -bottom-[150px] md:bottom-[30px] transition-all duration-500 ease-[cubic-bezier(0.68,-0.55,0.265,1.55)]">
+    
+    <div class="flex items-center mb-2">
+        <div class="w-[18px] h-[18px] bg-[#e60012] text-white rounded-full flex justify-center items-center text-[12px] mr-2">&#10003;</div>
+        <div class="text-[12px] text-[#999999]" id="toast-time-display">刚刚</div>
+    </div>
+    
+    <div class="text-[14px] text-[#333333] leading-relaxed" id="toast-text-display">
+        <!-- 内容将由 JS 动态填充 -->
+    </div>
+
+</div>
+
+<?php
+// ==================== PHP 数据源 ====================
+
+// 直接将你提供的海量真实用户名内置在数组中，彻底告别 txt 读取失败的问题
+$users = array(
+    '08小青龙', '111nMfdm', '12345678成公', '123只要我过得比你好', '199057sysy', '1997年11月5号', '19无始大帝86dou', '1楼很7吧', '2017张鑫', '2019小宝',
+    'A飞鸟集', 'Amy5327', 'Amy的幸福520', 'Angela_201203', 'Ashu0000', 'Azure啦', '阿QQQQQ', '傲岸今朝', '安格无所谓', '傲娇蒋蒋',
+    '爱捡漏的小姑凉', '爱健身的美琪', '阿拉卡卡祺', '艾敏620', '爱面包也爱酸奶', '阿曼达coolgirl', '阿妹my', '爱你就在身边', '俺乃十八子之娘娘也', '阿姝--',
+    '爱笑的女孩好运连连', '傲雪寒梅coolgirl1987', '安心刷题', '哎哟扑通啊', '爱在天空555', 'Beatrice煜儿', 'Blin个-Best', 'Blubell', 'Bobby14975', 'bB心随意动',
+    '冰O_o柠檬', '不爱吃茄子的西葫芦', '北岸天骄', '爸爸叫我刷微博', '冰川ZL', '冰朵朵198710', '布丁小姐姐的姐姐K', 'benjamin_n柱', '爆发的小宇宙--慧', '不负韶华只争朝夕1995',
+    '不跟不爱学习的人做朋友', '必过必过', '北京丰台区一', '败家之眼25582', '泊客的哈尔滨', '不露声色kele', '北老先生咔', '北冥努力成公', '半米影', 'bolisha',
+    'bosco彩妆师', '奔跑smart', '不上岸不改名呀呀', '别说我很好爱旅行', '拜托别当笨蛋啦eovo', '半夏芬芳6081523469', '百香果上仙', '蓓宜的风车', '白杨哇', '不做搁浅的咸鱼',
+    '奔在迷茫的路上', '不再是你一个人的小琪', '包子同學show', 'Caesar_006', 'Carl------2021', 'Championsssssssssssssssss', 'Chef大人的小轩儿', 'Cindy楠晶', 'Cx330萧', '崇AI',
+    '晨Linden', '臣昌ll', '橙儿9316', '春风十里不如遇健李', '成功的失败者cheers', '陈广泛81438', 'chandler马甲', 'chocolate7922', '陈江河2020', '超级棉花糖L',
+    '陈建志773', '灿烂晴天20170', '草莓味的独角兽hi', 'cr里的废物', 'cry爱哭鬼55', 'cshid', '陈小洁zm', '崔小冉_', '吃之以恒666', 'Design-myself',
+    'Destiny抹茶茶xx', 'Diiiii妹', 'D雨林', '大爱缘起缘灭', '大饼不用愁', '豆豉鱼油', '淡定1633', '等待下一个路63514', '第二页89053', 'djyang917',
+    '碟-莲花', '兜里留着糖', '大脸喵喵868', '哆啦哪个A梦', '黛拉蒲公英的约定', '丢了世界失了心', '杜琳媛', 'dnfgjd', '第七度雨夜阳光', '澹苒',
+    '大头娃娃12342017', 'duoduo7598', '大王是只熊', '帝王蟹皇', '大熊饼干_', '代小二很酷', '笃行之途', '灯与桥的守候', '段中瑞', 'ESSENTIALS正品',
+    'Eric-9996', '洱海边的女孩', '恩溪01', 'FJ李先生', 'Fighting的Angel', 'Fly彩色热气球', '凡尘里的一丢丢', '奋斗的姑娘2014', '奋斗的猪猪女孩儿', '奋斗中小广',
+    '飞儿-fly妃', '梵高先生的烦恼', '疯狂的果丹皮儿', '扶流苏裙摆', '菲灵心_785', '负能量情话', '番茄鸡胸肉炒蛋', '浮若年华而来', '凡日月所照江河所至皆为汉土', '分手别把锅拿走c',
+    '浮-生-茶', '绯色琉璃forever艳艳', '风逝云愁', '飞跃的梦824', '法医-牧直-灼', '风雨无阻的家_20863', '风丶胡求子吹', '方知有橘子', 'GYS努力拼搏', 'Galactic白',
+    'Good-Kay-Kim', '高傲小姐姐01', '隔壁老肩巨華', '孤灬妄1527', '光风霁月37031', '咯咯咯哒哒2019', '贯古绝情殇', '高高在哪里呀', '国魂50', '高海拔光',
+    '冠军宝姐', '国考必胜kaikai', '公考女狂人', '果粒橙假睡', '故人的凝望', '古-v-月', '郭亚宝宝', '桂之斑驳', '广州一个老百姓', 'Happy小达',
+    'Honey香槟73905', 'Hope964181283', 'haiyan5921398341', '会不会胖啊885', '何必考2022', '花贝啦', '还不是因为你长的不好看SNOW', '华灯初上陌成殇', 'hello努力学习的小开', '魂飞魄动',
+    '胡哥65209', 'hggvvghh', '灰姑娘180702', '呼呼高兴', '好久不见是否想见', '厚积分秒之功要勇敢77', '喝酒总爱笑', '还看今朝梦想', '后来-93924', '胡萝卜201809',
+    '欢乐谷wxh', '韩利娟HH', '黄梨山_Boer', 'honeygreenmoom', 'houkajia', '好气0', '紅旗下得蛋66', '花倾心儿', '混世Dan魔王', '霍三无'
+);
+
+// 直接将你提供的全部真实考试资料内置在数组中
+$items = array(
+    '2026年《公共基础知识》题库【推荐】',
+    '《习总书记重要讲话题库》权威题库【2026年4月】',
+    '《党务工作基础知识》题库及解析',
+    '《2026年政府工作报告》（全文+划重点）【彩色版】',
+    '《2026年政府工作报告》【思维导图】',
+    '法定公文写作规范指南',
+    '《2026年中央一号文件》题库（答案+解析）',
+    '《新时代中国特色社会主义思想学习纲要》题库',
+    '《2026年政府工作报告》题库（答案+解析）',
+    '《学习纲要（2023版）》题库（十大部分）',
+    '《民法典》题库（答案+解析）',
+    '2027年度国家公务员指导手册- 新手版',
+    '2026年农业农村知识手册- 最新版',
+    '《2026公安基础知识：核心考点通关宝典》',
+    '新版2026公共基础知识三色学霸背诵笔记彩色本',
+    '事业单位考试《公共基础知识》 题库【含解析】（2026年版）',
+    '2026国考高频成语言语积累800词花生十三行测考点知识归纳总结【彩印】',
+    '2026年公考高频成语1000词【完整版】',
+    '《2026年党务工作基础知识》题库及解析（2026版）',
+    '2026年习总书记精神重要讲话（时事政治）题库【2026年7月版】',
+    '申论规范词1800词规范（表达概括词高频规范词速记手册）',
+    '《幼儿园结构化面试》题库(答案+解析)【900题】',
+    '《2026年中央农村工作会议》题库(答案+解析)',
+    '《2026 考公考编政治理论》',
+    '《2026年全国各省政府工作报告》',
+    '《2026年中央农村工作会议》',
+    '《2026年中央经济工作会议》',
+    '《二十大》',
+    '《党的二十届四中全会公报》',
+    '北京市公务员行测真题试卷',
+    '北京市公务员申论真题试卷',
+    '北京市事业单位职测真题试卷',
+    '北京市事业单位公基真题试卷',
+    '天津市公务员行测真题试卷',
+    '天津市公务员申论真题试卷',
+    '天津市事业单位职测真题试卷',
+    '天津市事业单位公基真题试卷',
+    '上海市公务员行测真题试卷',
+    '上海市公务员申论真题试卷',
+    '上海市事业单位职测真题试卷',
+    '上海市事业单位公基真题试卷',
+    '重庆市公务员行测真题试卷',
+    '重庆市公务员申论真题试卷',
+    '重庆市事业单位职测真题试卷',
+    '重庆市事业单位公基真题试卷',
+    '河北省公务员行测真题试卷',
+    '河北省公务员申论真题试卷',
+    '河北省事业单位职测真题试卷',
+    '河北省事业单位公基真题试卷',
+    '联考A类真题试卷',
+    '联考B类真题试卷',
+    '联考C类真题试卷',
+    '联考D类真题试卷',
+    '联考E类真题试卷',
+    '国考行政能力测试真题试卷',
+    '国考申论真题试卷',
+    '选调生申论真题试卷',
+    '《国民经济和社会发展第十五个五年规划纲要》',
+    '2026年习总书记精神重要讲话',
+    '习总书记关于党务工作的论述',
+    '《公安机关人民警察职位专业科目》',
+    '《理论学习与政治素养（党团知识）》',
+    '《西部计划相关政策与管理规定》',
+    '《志愿服务发展历程及精神内涵》',
+    '教育类时事政治',
+    '《“十四五”时期发展成就》',
+    '《中共中央关于制定国民经济和社会发展第十五个五年规划的建议》',
+    '《习总书记在庆祝中国共产党成立105周年大会上的讲话》',
+    '《习总书记在河北雄安新区考察》',
+    '《2026年黑龙江省委农村工作会议》',
+    '《黑龙江省十三届九次全会决议（黑龙江经济工作会议）》',
+    '《2026年黑龙江一号文件》',
+    '《2026年宁夏一号文件》',
+    '《宁夏党委十三届十二次全会公报（2026年经济工作会议）》',
+    '《2026年宁夏党委农村工作会议》',
+    '《青海十五五规划建议》'
+);
+
+$sales_records = array();
+$actions = array('购买了', '下载了');
+// 模拟真实的时间线分布
+$time_pool = array('刚刚', '1分钟前', '3分钟前', '5分钟前', '8分钟前', '12分钟前', '15分钟前', '22分钟前', '半小时前', '1小时前', '2小时前', '3小时前', '5小时前');
+
+// 随机生成 60 条数据
+for ($i = 0; $i < 60; $i++) {
+    // PHP 后端随机挑选
+    $random_user = $users[array_rand($users)];
+    $random_item = $items[array_rand($items)];
+    $random_action = $actions[array_rand($actions)];
+    $random_time = $time_pool[array_rand($time_pool)];
+
+    $sales_records[] = array(
+        'time'   => $random_time,
+        'user'   => trim($random_user),
+        'action' => $random_action,
+        'item'   => trim($random_item)
+    );
+}
+?>
+
+<script type="text/javascript">
+    // PHP 输出到 JS
+    var salesData = [
+        <?php
+        $js_array_elements = array();
+        foreach ($sales_records as $record) {
+            $t = addslashes($record['time']);
+            $u = addslashes($record['user']);
+            $a = addslashes($record['action']);
+            $i = addslashes($record['item']);
+            $js_array_elements[] = "{ time: '{$t}', user: '{$u}', action: '{$a}', item: '{$i}' }";
+        }
+        echo implode(",\n        ", $js_array_elements);
+        ?>
+    ];
+
+    // ==================== 核心：前端 JS 打乱数组 ====================
+    // 即使服务器缓存了页面，JS 每次在用户浏览器里也会重新洗牌
+    function shuffleArray(array) {
+        for (var i = array.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var temp = array[i];
+            array[i] = array[j];
+            array[j] = temp;
+        }
+    }
+    shuffleArray(salesData);
+    // =================================================================
+
+    var currentIndex = 0;
+    var toastContainer = document.getElementById('sales-toast-container');
+    var toastTimeDisplay = document.getElementById('toast-time-display');
+    var toastTextDisplay = document.getElementById('toast-text-display');
+
+    function showNextToast() {
+        if (salesData.length === 0) return;
+
+        var currentData = salesData[currentIndex];
+        
+        toastTimeDisplay.innerText = currentData.time;
+        toastTextDisplay.innerHTML = currentData.user + " " + currentData.action + " <span class='text-[#e60012] font-bold'>" + currentData.item + "</span>";
+
+        // 手机端：移除隐藏状态，添加 bottom-[90px]
+        // 电脑端：移除隐藏状态，添加 md:right-[30px]
+        toastContainer.classList.remove("-bottom-[150px]", "md:-right-[350px]");
+        toastContainer.classList.add("bottom-[90px]", "md:right-[30px]");
+
+        setTimeout(function() {
+            toastContainer.classList.remove("bottom-[90px]", "md:right-[30px]");
+            toastContainer.classList.add("-bottom-[150px]", "md:-right-[350px]");
+            
+            currentIndex++;
+            if (currentIndex >= salesData.length) {
+                currentIndex = 0; 
+                shuffleArray(salesData); 
+            }
+        }, 4000);
+    }
+
+    window.onload = function() {
+        setTimeout(function() {
+            showNextToast();
+            setInterval(showNextToast, 12000);
+        }, 2000);
+    };
+</script>
+
+<!-- ========================================== -->
+<!-- 动态销售记录 Toast 弹窗模块 结束           -->
+<!-- ========================================== -->
+
+    <!-- AJAX 终极请求脚本：保证关键词不丢失，保证转码成功 -->
+    <script>
+    // 全局拦截器：用户只要点击了搜索，立马保存词，防止 EmpireCMS 标签失效
+    document.addEventListener('submit', function(e) {
+        var input = e.target.querySelector('input[name="keyboard"]');
+        if(input && input.value) {
+            sessionStorage.setItem('kkgwy_keyword', input.value.trim());
+        }
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+        var container = document.getElementById('exam-search-results');
+        var urlParams = new URLSearchParams(window.location.search);
+        
+        // 1. 尝试拿参数
+        var searchid = urlParams.get('searchid');
+        var urlKeyword = urlParams.get('keyboard');
+        
+        // 2. 依次寻找最准的关键词
+        var finalKeyword = urlKeyword || sessionStorage.getItem('kkgwy_keyword') || "2025";
+        if (finalKeyword === "2025") finalKeyword = "";
+        
+        // UI 同步修复（应对页面标签失效问题）
+        var inputBox = document.getElementById('keyboard');
+        var textSpan = document.getElementById('current-keyword');
+        if (finalKeyword && inputBox && !inputBox.value) inputBox.value = finalKeyword;
+        if (finalKeyword && textSpan && textSpan.innerText.trim() === '') textSpan.innerText = finalKeyword;
+        
+        // 3. 构造精准请求
+        var apiUrl = '/e/extend/exam/api_search.php?t=' + new Date().getTime();
+        
+        if (searchid) {
+            apiUrl += '&searchid=' + searchid;
+            if (finalKeyword) apiUrl += '&keyboard=' + encodeURIComponent(finalKeyword);
+        } else if (finalKeyword) {
+            apiUrl += '&keyboard=' + encodeURIComponent(finalKeyword);
+        } else {
+            // 没有搜词时不展示默认文章
+            container.innerHTML = '<div class="bg-gray-50 rounded-lg border border-dashed border-gray-300 p-10 text-center text-gray-400"><i class="fa-regular fa-folder-open text-4xl mb-3 opacity-40 block"></i><p class="text-sm">暂无匹配的试卷</p></div>';
+            return;
+        }
+        
+        fetch(apiUrl)
+        .then(function(response) { return response.arrayBuffer(); })
+        .then(function(buffer) {
+            var decoder = new TextDecoder('gbk');
+            container.innerHTML = decoder.decode(buffer);
+        })
+        .catch(function(error) {
+            container.innerHTML = '<div class="text-center text-red-500 py-5">加载试卷失败，请重试。</div>';
+        });
+    });
+    </script>
+</body>
+</html>

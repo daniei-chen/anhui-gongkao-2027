@@ -1,0 +1,44 @@
+{
+  "questions": 4059,
+  "unique_ids": 4059,
+  "module_counts": {
+    "政治理论": 252,
+    "常识判断": 205,
+    "数量关系": 373,
+    "言语理解与表达": 922,
+    "判断推理": 1402,
+    "资料分析": 905
+  },
+  "p0": 618,
+  "p1": 1778,
+  "p2": 1663,
+  "cause_categories": [
+    "公式或模型选择错误",
+    "图形与空间关系错误",
+    "审题与关键词遗漏",
+    "时间管理与取舍",
+    "概念/定义辨析错误",
+    "比较、分类与方向错误",
+    "知识空缺或政策原文不熟",
+    "计算、数量级或单位错误",
+    "逻辑证据链或逐项验证不足"
+  ],
+  "assets_referenced_rows": 853,
+  "manifest_urls": 1247,
+  "asset_files_verified": 1247,
+  "encoding_replacement_chars": 0,
+  "status": "passed",
+  "workbook_sheets": [
+    "总览",
+    "题型汇总",
+    "错因汇总",
+    "逐题总表",
+    "P0清单",
+    "说明与校验"
+  ],
+  "workbook_detail_data_rows": 4059,
+  "workbook_p0_data_rows": 618,
+  "workbook_formula_errors": 0,
+  "workbook_export_reimported": true,
+  "all_deliverables_present": true
+}

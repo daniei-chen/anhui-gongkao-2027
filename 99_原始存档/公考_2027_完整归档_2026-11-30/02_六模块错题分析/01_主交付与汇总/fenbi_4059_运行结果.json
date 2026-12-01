@@ -1,0 +1,78 @@
+{
+  "modules": 6,
+  "questions": 4059,
+  "p0": 618,
+  "p1": 1778,
+  "p2": 1663,
+  "materials": 522,
+  "graph_questions": 853,
+  "multi_statement": 283,
+  "asset_status": {
+    "available": true,
+    "manifest_entries": 1247,
+    "successful": 1247,
+    "failed": 0
+  },
+  "validation": {
+    "政治理论": {
+      "pages": 26,
+      "total": 252,
+      "questions": 252,
+      "duplicates": 0,
+      "missing": [],
+      "assets": 2,
+      "nonempty_materials": 0,
+      "material_groups": 252
+    },
+    "常识判断": {
+      "pages": 21,
+      "total": 205,
+      "questions": 205,
+      "duplicates": 0,
+      "missing": [],
+      "assets": 9,
+      "nonempty_materials": 0,
+      "material_groups": 205
+    },
+    "数量关系": {
+      "pages": 38,
+      "total": 373,
+      "questions": 373,
+      "duplicates": 0,
+      "missing": [],
+      "assets": 217,
+      "nonempty_materials": 0,
+      "material_groups": 373
+    },
+    "言语理解与表达": {
+      "pages": 93,
+      "total": 922,
+      "questions": 922,
+      "duplicates": 0,
+      "missing": [],
+      "assets": 3,
+      "nonempty_materials": 0,
+      "material_groups": 922
+    },
+    "判断推理": {
+      "pages": 141,
+      "total": 1402,
+      "questions": 1402,
+      "duplicates": 0,
+      "missing": [],
+      "assets": 284,
+      "nonempty_materials": 30,
+      "material_groups": 1399
+    },
+    "资料分析": {
+      "pages": 91,
+      "total": 905,
+      "questions": 905,
+      "duplicates": 0,
+      "missing": [],
+      "assets": 795,
+      "nonempty_materials": 492,
+      "material_groups": 888
+    }
+  }
+}

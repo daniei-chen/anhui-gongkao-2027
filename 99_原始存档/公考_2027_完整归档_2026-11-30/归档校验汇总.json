@@ -1,0 +1,45 @@
+{
+  "archive_date": "2026-11-30",
+  "thread_id": "01a229d3-cf6c-7be0-a637-31499d041cec",
+  "chatgpt_project_id": "g-p-6b0d1c450818819197e7cc9c88cdadd2",
+  "chatgpt_project_folder": "D:\\我的文档\\Documents\\ChatGPT\\公考",
+  "question_count": 4059,
+  "asset_count": 1247,
+  "priority_counts": {
+    "P0": 618,
+    "P1": 1778,
+    "P2": 1663
+  },
+  "files_manifested": 2101,
+  "bytes_manifested": 215621359,
+  "categories": {
+    "[根目录]": {
+      "files": 2,
+      "bytes": 4359
+    },
+    "01_考情与真题": {
+      "files": 4,
+      "bytes": 2852663
+    },
+    "02_六模块错题分析": {
+      "files": 2044,
+      "bytes": 153890816
+    },
+    "03_104天训练计划": {
+      "files": 3,
+      "bytes": 70809
+    },
+    "04_上下文与原始方案": {
+      "files": 23,
+      "bytes": 8274710
+    },
+    "05_脚本与质检验证": {
+      "files": 25,
+      "bytes": 50528002
+    }
+  },
+  "excluded_rebuildable_items": [
+    "node_modules",
+    "__pycache__"
+  ]
+}

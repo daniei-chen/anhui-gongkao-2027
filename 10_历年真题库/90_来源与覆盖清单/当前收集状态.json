@@ -1,0 +1,35 @@
+{
+  "scope": {
+    "years": "2017-2026",
+    "jurisdictions": [
+      "安徽省考",
+      "国家公务员考试"
+    ],
+    "subjects": [
+      "行测",
+      "申论"
+    ]
+  },
+  "target_papers": 87,
+  "target_paper_status": {
+    "题面文字版 + 本地答案资料（需交叉核验）": 87
+  },
+  "answer_level_counts": {
+    "A：公开题库答案键（非官方）": 35,
+    "A：机构完整参考答案（非官方）": 33,
+    "A：PDF全文检测答案标记": 11,
+    "A：机构公开参考答案（含要点与作文/文种）": 4,
+    "A/B：公开教研预览": 1,
+    "混合：同题公开答案与本地教研补全": 1,
+    "B：同题异省/同题多省": 2
+  },
+  "source_rows": 212,
+  "local_file_entries": 246,
+  "missing_local_file_count": 0,
+  "missing_local_files": [],
+  "pdf_file_entries": 49,
+  "pdf_byte_duplicate_groups": [],
+  "last_updated": "2026-12-01",
+  "answers_with_local_material": 87,
+  "answers_still_missing": 0
+}
